@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raspberry Pi Installer Portal</title><link rel="icon" href="web/icon.png">
+<style>
+:root{--bg:#f3f6f1;--panel:#fff;--ink:#1c2a22;--dim:#5b6b61;--line:#d5ddd3;--green:#1f7a4d;--green2:#e0efe4;--berry:#b8174a;--amber:#8a5a00;--amber2:#fdf0d2;--rail:#173a2a;--railink:#dcebe0;--bad:#b3261e;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#111a15;--panel:#19251e;--ink:#e6eee8;--dim:#9db0a4;--line:#2d3d33;--green:#4fbf83;--green2:#1d3b2a;--berry:#f0668f;--amber:#f0c060;--amber2:#3a2e12;--rail:#0b130e;--railink:#c8dace;--bad:#ff8a80;--on:#08130c}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito Sans",PibotoLt,Piboto,"Segoe UI",system-ui,sans-serif;display:grid;grid-template:1fr auto/232px 1fr}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+nav{grid-row:1/3;background:var(--rail);color:var(--railink);padding:20px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;line-height:1.15;padding:0 8px 18px}.brand img{width:42px;height:42px}
+nav button{display:flex;gap:11px;align-items:center;border:0;background:none;color:inherit;text-align:left;padding:10px;border-radius:8px;width:100%}
+nav button:hover{background:#ffffff14}nav button[aria-current=step]{background:#ffffff22;font-weight:700}
+nav button:disabled{opacity:.45;cursor:default}
+nav i{font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+nav .did i{background:#8fd3a8;color:#0d2417;border-color:#8fd3a8}
+.about{margin-top:auto;font-size:13px;padding:14px 10px 0;opacity:.85;overflow-wrap:anywhere}
+main{overflow:auto;padding:30px 36px 40px}main>*{max-width:1120px}main:focus{outline:0}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:19px;margin:30px 0 10px}p{margin:0 0 12px}.lead,.dim{color:var(--dim)}.lead{font-size:17px;max-width:65ch;margin-bottom:22px}
+.bar{grid-column:2;background:var(--panel);border-top:1px solid var(--line);padding:12px 36px;display:flex;gap:12px;align-items:center}.bar .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);padding:10px 18px;border-radius:8px;font-weight:700}.btn:hover{border-color:var(--green)}
+.btn.go{background:var(--green);border-color:var(--green);color:var(--on)}.btn.go:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}.btn.sm{padding:6px 12px;font-size:14px}
+.pis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pick{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:14px;text-align:left;position:relative}
+.pick[aria-checked=true]{border-color:var(--green);background:var(--green2)}.pick b{display:block;font-size:17px}.pick svg{width:100%;height:74px;display:block;margin-bottom:8px;color:var(--green)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:5px;padding:1px 7px;background:var(--green2);color:var(--green)}.tag.hot{background:var(--amber2);color:var(--amber)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 18px}
+.row{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}.row:first-child{border:0}.row small{display:block;color:var(--dim);font-size:14px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:none;margin:1px 0}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1}.seg button{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:8px 4px;line-height:1.2}.seg small{display:block;color:var(--dim);font-size:13px}
+.seg [aria-checked=true]{background:var(--green);border-color:var(--green);color:var(--on)}.seg [aria-checked=true] small{color:inherit}
+.seglab{width:130px;font-weight:700;flex:none;padding-top:8px}.off{opacity:.45;pointer-events:none}
+.note{border-left:4px solid var(--amber);background:var(--amber2);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}.note.bad{border-color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .pick{padding:22px}.two .pick b{font-size:22px;margin-bottom:6px}.two ul{margin:10px 0 0;padding-left:19px;color:var(--dim)}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.tools input{flex:1;min-width:170px;max-width:320px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
+.card:hover{border-color:var(--green)}.card:has(input:checked){border-color:var(--green);background:var(--green2)}.card:focus-within{outline:3px solid var(--berry);outline-offset:2px}
+.card img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;background:var(--line)}
+.card input{position:absolute;top:9px;left:9px;width:27px;height:27px;margin:0;box-shadow:0 0 0 3px #fff;border-radius:4px;background:#fff}.card input:focus-visible{outline:0}
+.card div{padding:10px 12px 13px;font-size:14px;color:var(--dim)}.card b{display:block;color:var(--ink);font-size:16px}.card .tag{margin:7px 5px 0 0}
+.mine{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.mine:first-child{border:0}.mine img{width:64px;height:40px;object-fit:cover;border-radius:5px}.mine span{flex:1}.mine small{display:block;color:var(--dim)}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}.steps li:first-child{border:0}.steps em{font-style:normal;width:120px;flex:none;font-size:14px;font-weight:700;color:var(--dim)}
+.steps .ok em,.steps .same em{color:var(--green)}.steps .fail em,.steps small{color:var(--bad)}.steps .run em{color:var(--berry)}.steps .run{font-weight:700}.steps small{display:block}
+.prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 18px}.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+pre{background:#0c1610;color:#bfe6cb;border-radius:8px;padding:12px 14px;height:230px;overflow:auto;font:13px/1.45 "DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd{display:flex;gap:8px;align-items:center;background:#0c1610;color:#bfe6cb;border-radius:8px;padding:10px 12px;font:13px/1.5 "DejaVu Sans Mono",Consolas,monospace;overflow-wrap:anywhere}.cmd code{flex:1}
+.field{display:grid;gap:4px;margin:10px 0}.field input{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);max-width:340px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;display:none;max-width:80vw}
+@media(max-width:820px){body{grid-template:auto 1fr auto/1fr}nav{grid-row:auto;flex-direction:row;padding:8px;overflow-x:auto}nav button{width:auto;white-space:nowrap;padding:8px}.brand,.about{display:none}main{padding:20px 16px 30px}.bar{grid-column:1;padding:10px 16px}.pis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.seg{grid-template-columns:repeat(3,1fr);flex:none;width:100%}.row.s{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Steps" id="nav"></nav><main id="main" tabindex="-1"></main><div class="bar" id="bar"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let token=location.hash.slice(1);try{if(token){sessionStorage.setItem('t',token);history.replaceState(null,'',location.pathname)}else token=sessionStorage.getItem('t')||''}catch(e){}
+const ONE='curl -fsSL https://raw.githubusercontent.com/hardwaremack-prog/RPi-Installer-Portal/main/get.sh | bash';
+let S=null,preview=false,page='',tab='apps',q='',job=null,upd=null,wide={};
+const P={pick:null,tm:{install:true,ai:false,cpu:null,gpu:null,full:false,nvme:false},profile:null,apps:new Set(),set:new Set(),autostart:false,ans:{}};
+const PIS={4:['Raspberry Pi 4','4'],400:['Raspberry Pi 400','4'],5:['Raspberry Pi 5','5'],500:['Raspberry Pi 500 / 500+','5']};
+const SPEED={5:[['2.4 GHz','2.6 GHz','2.8 GHz','3.0 GHz'],['910 MHz','1000 MHz','1100 MHz','1150 MHz']],4:[['stock','1.9 GHz','2.0 GHz','2.15 GHz'],['500 MHz','600 MHz','700 MHz','750 MHz']]};
+const STEPS=[['pi','Your Pi'],['use','Server or workstation'],['games','Games'],['apps','Apps'],['go','Settings and install']];
+const fam=()=>S.board.family||(P.pick?PIS[P.pick][1]:'4');
+const items=c=>S.catalog.items.filter(i=>i.cat===c&&i.fit[fam()]);
+const byId=id=>S.catalog.items.find(i=>i.id===id);
+async function api(path,body){const r=await fetch('api/'+path,{method:body===undefined?'GET':'POST',headers:{'X-Token':token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+ const d=await r.json();if(!r.ok)throw Error(d.error||'That did not work');return d}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5000)}
+const board=k=>k?`<svg viewBox="0 0 200 74" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 22h172l8 42H6z"/><path d="M24 31h152M22 40h156M20 49h160"stroke-dasharray="9 4" stroke-width="6"/><path d="M62 57h76" stroke-width="5"/><path d="M34 22v-8h14v8M56 22v-8h14v8M78 22v-6h24v6M112 22v-10h22v10"/></svg>`
+ :`<svg viewBox="0 0 200 74" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="46" y="4" width="108" height="66" rx="6"/><path d="M58 12h62" stroke-dasharray="3 3" stroke-width="6"/><rect x="74" y="26" width="24" height="24" rx="2"/><rect x="106" y="28" width="15" height="18" rx="2"/><path d="M140 12h20v14h-20zM140 31h20v14h-20zM140 50h20v14h-20zM58 70v-9h12v9M80 70v-7h10v7M96 70v-7h10v7"/></svg>`;
+function usePreset(){P.apps=new Set(S.catalog.items.filter(i=>i.fit[fam()]&&i.pick.includes(P.profile)&&!S.installed[i.id]).map(i=>i.id));
+ P.set=new Set(P.profile==='server'?['osupdate','ssh','security']:['osupdate','security','quick']);P.autostart=P.profile==='server'}
+const V={
+home(){const ids=Object.keys(S.installed).filter(byId);return `<h1>This Pi</h1><p class="lead">${esc(S.board.model)}, ${esc(S.board.host)}${S.board.ip?', '+esc(S.board.ip):''}. ${S.board.free_gb} GB free.</p>
+ <div class="box" style="padding:18px"><div class="tools" style="margin:0"><button class="btn go" data-a="update">Update all</button><span style="flex:1;min-width:220px">${upd?upd.offline?'GitHub can’t be reached right now.':upd.apps.length?`New versions: ${upd.apps.map(i=>esc(byId(i).name)).join(', ')}`:'Every game and app is the newest version.':'Looking for new versions…'}<small class="dim" style="display:block">Also updates Raspberry Pi OS${S.taskmgr?', the RPi Task Manager':''} and this portal.</small></span></div></div>
+ <h2>Installed (${ids.length})</h2><div class="box">${ids.length?ids.map(i=>{const t=byId(i),r=!['script','shelf'].includes(t.kind);return `<div class="mine"><img src="thumbs/${i}.jpg" alt=""><span><b>${esc(t.name)}</b><small>${esc(S.catalog.categories.find(c=>c.id===t.cat).name)}${S.installed[i].service?', starts with the Pi':''}${upd&&upd.apps.includes(i)?', new version ready':''}</small></span><button class="btn sm" data-a="open" data-id="${i}">Open</button>${r?`<button class="btn sm" data-a="remove" data-id="${i}">Remove</button>`:''}</div>`}).join(''):'<div class="row">Nothing yet. Pick some games and apps.</div>'}</div>`},
+pi(){const b=S.board,f=fam(),t=P.tm,mis=b.family&&P.pick&&PIS[P.pick][1]!==b.family,sp=SPEED[f],can=t.install||S.taskmgr;
+ const seg=(k,v)=>`<div class="seg" role="radiogroup" aria-label="${k==='cpu'?'CPU overclock':'Graphics boost'}"><button role="radio" data-a="sp" data-k="${k}" data-v="" aria-checked="${t[k]===null}">Leave as is<small>no change</small></button>${v.map((m,n)=>`<button role="radio" data-a="sp" data-k="${k}" data-v="${n}" aria-checked="${t[k]===n}">${n?'Level '+n:'Normal'}<small>${m}</small></button>`).join('')}</div>`;
+ return `<h1>Which Pi do you have?</h1><p class="lead">${b.family?`Found a ${esc(b.model)}${b.ram?` with ${b.ram} GB of memory`:''}.`:'Pick yours. The games, apps and speeds change to fit it.'}</p>
+ <div class="pis" role="radiogroup" aria-label="Your Pi">${['4','400','5','500'].map(k=>`<button class="pick" role="radio" data-a="pick" data-v="${k}" aria-checked="${P.pick===k}">${board(k.length>1)}<b>${PIS[k][0]}</b>${b.pick===k?'<span class="tag">This one</span>':''}</button>`).join('')}</div>
+ ${mis?`<div class="note">This Pi is a ${esc(b.model)}, so its own speeds and Task Manager are used.</div>`:''}${!b.family&&!preview?'<div class="note">This isn’t a Pi 4, 400, 5 or 500. Games and apps still install, but the Task Manager and speed settings are skipped.</div>':''}
+ <h2>RPi Task Manager</h2><div class="box">
+ <label class="row"><input type="checkbox" data-c="install" ${t.install?'checked':''}><span><b>${S.taskmgr?'Reinstall or update the RPi Task Manager':'Install the RPi Task Manager'}</b><small>Ctrl+Shift+Esc opens it. Also sets up the travel hotspot, VNC and the speed levels below.${S.taskmgr?' Version '+esc(S.taskmgr)+' is installed.':''}</small></span></label>
+ <label class="row ${t.install?'':'off'}"><input type="checkbox" data-c="ai" ${t.ai?'checked':''}><span><b>Add its offline AI</b><small>A chat assistant that runs on the Pi. Big download; you can add it later from the AI tab.</small></span></label>
+ <div class="row s ${can?'':'off'}"><span class="seglab">CPU overclock</span>${seg('cpu',sp[0])}</div>
+ <div class="row s ${can?'':'off'}"><span class="seglab">GPU boost</span>${seg('gpu',sp[1])}</div>
+ <label class="row ${can?'':'off'}"><input type="checkbox" data-c="full" ${t.full?'checked':''}><span><b>Keep the CPU at full speed</b><small>Stays on after restarts. Uses more power and runs warmer.</small></span></label>
+ ${b.nvme?`<label class="row ${can?'':'off'}"><input type="checkbox" data-c="nvme" ${t.nvme?'checked':''}><span><b>Run the SSD at full speed</b><small>PCIe Gen 3. Tested on one restart and only kept if there are no errors.</small></span></label>`:''}</div>
+ ${Math.max(t.cpu||0,t.gpu||0)>1?`<div class="note"><b>Level ${Math.max(t.cpu||0,t.gpu||0)} needs good cooling and the proper Raspberry Pi power supply.</b> Not every Pi can hold it. After the restart, run the Stability test in the Task Manager. If the Pi freezes or won’t start, go down a level. The README shows how to undo it from another computer.</div>`:''}`},
+use(){const o=(k,t,l)=>`<button class="pick" role="radio" data-a="use" data-v="${k}" aria-checked="${P.profile===k}"><b>${t}</b>${l}</button>`;
+ return `<h1>What is this Pi for?</h1><p class="lead">This ticks a good starting set. You can change every box on the next pages.</p><div class="two" role="radiogroup" aria-label="Use">
+ ${o('workstation','Workstation','Someone sits down and uses it.<ul><li>Games and apps with icons</li><li>Folders on the Desktop</li><li>The Tidy Suite for office work</li></ul>')}
+ ${o('server','Server','It runs in the background for the whole house.<ul><li>The Shelf, NetPulse, Blueprint Wiki and more</li><li>Server apps start with the Pi</li><li>SSH and security updates on</li></ul>')}</div>`},
+games(){return list('games','Pick your games')},
+apps(){const cs=S.catalog.categories.filter(c=>c.id!=='games');return `<h1>Pick your apps</h1>`+`<div class="tabs" role="tablist">${cs.map(c=>{const n=items(c.id).filter(i=>P.apps.has(i.id)).length;return `<button role="tab" data-a="tab" data-v="${c.id}" aria-selected="${tab===c.id}">${c.name}${n?` (${n})`:''}</button>`}).join('')}</div>`+list(tab)},
+go(){const ap=[...P.apps].map(byId),f=fam(),o=(k,t,d)=>`<label class="row"><input type="checkbox" data-s="${k}" ${P.set.has(k)?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`,ask=new Set(ap.flatMap(i=>i.ask||[])),t=P.tm;
+ const sp=[];if(t.install||S.taskmgr){if(t.cpu!==null)sp.push('CPU '+SPEED[f][0][t.cpu]);if(t.gpu!==null)sp.push('graphics '+SPEED[f][1][t.gpu]);if(t.full)sp.push('full speed kept on')}
+ return `<h1>Settings and install</h1><p class="lead">Last page. Check it over, then press Install.</p><h2>Pi settings</h2><div class="box">
+ ${o('osupdate','Update Raspberry Pi OS first','Best on a new card. Can take a while.')}${o('ssh','Turn on SSH','Log in from another computer. Use a strong password.')}${o('vnc','Turn on VNC','See this desktop from another computer.'+(t.install?' The Task Manager turns this on too.':''))}${o('security','Install security updates by itself','')}
+ ${o('quick','Open icons with one double-click','Skips the “Execute?” question. Starts after the next restart.')}
+ <label class="row"><input type="checkbox" data-s="autostart" ${P.autostart?'checked':''}><span><b>Start server apps when the Pi starts</b><small>For Tidy Suite, NetPulse, NetSentry and Blueprint Wiki, if you picked them.</small></span></label>
+ ${o('console','Start without the desktop','Frees memory on a Pi with no screen. Use raspi-config to go back.')}</div>
+ ${ask.has('password')?`<h2>Password for PodDeck and PiPortal</h2><div class="field"><input type="password" data-f="password" aria-label="Web page password" autocomplete="new-password" value="${esc(P.ans.password||'')}"><small class="dim">At least 4 characters. These pages can be opened from your network.</small></div>`:''}
+ ${ask.has('mesh')?`<h2>PiMesh</h2><div class="field"><label for="mn">Mesh name</label><input id="mn" data-f="mesh_name" value="${esc(P.ans.mesh_name||'home-mesh')}"><label for="mk">Mesh key</label><input id="mk" type="password" data-f="mesh_key" autocomplete="new-password" value="${esc(P.ans.mesh_key||'')}"><small class="dim">Use the same name and key on every Pi. With no key, any PiMesh on your network can join.</small></div>`:''}
+ <h2>What gets installed</h2><div class="box"><div class="row"><span>${t.install&&(S.board.family||preview)?'<b>RPi Task Manager</b>'+(t.ai?' with offline AI':'')+'<br>':''}${sp.length?'<b>Speed:</b> '+sp.join(', ')+'<br>':''}${S.catalog.categories.map(c=>{const n=ap.filter(i=>i.cat===c.id);return n.length?`<b>${c.name} (${n.length}):</b> ${n.map(i=>esc(i.name)).join(', ')}<br>`:''}).join('')||'No games or apps picked yet.'}</span></div></div>
+ ${ap.some(i=>i.big)?`<div class="note">${ap.filter(i=>i.big).map(i=>`${esc(i.name)}: ${esc(i.big)}`).join('. ')}.</div>`:''}`},
+job(){const j=job,n=j.steps.length,d=j.steps.filter(s=>!['wait','run'].includes(s.status)).length,bad=j.steps.filter(s=>s.status==='fail').length,W={wait:'Waiting',run:'Working…',ok:'Done',same:'Newest already',fail:'Didn’t work',skip:'Skipped'};
+ return `<h1>${j.done?bad?'Finished, with '+bad+' problem'+(bad>1?'s':''):'All done':esc(j.title)}</h1><p class="lead">${j.done?(bad?'Everything else is installed. Press Install again later to retry the ones that didn’t work.':'Your icons are in folders on the Desktop.')+(j.reboot?' Restart the Pi to finish.':''):'Keep the terminal window open. You can leave this page and come back.'}</p>
+ <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}"><i style="width:${n?100*d/n:0}%"></i></div>
+ <div class="box"><ul class="steps">${j.steps.map(s=>`<li class="${s.status}"><em>${W[s.status]}</em><span>${esc(s.name)}${s.error?`<small>${esc(s.error)}</small>`:''}</span></li>`).join('')}</ul></div><details id="det" ${wide.log?'open':''}><summary>Details</summary><pre id="log"></pre></details>`}
+};
+function cards(c){const s=q.toLowerCase(),l=items(c).filter(i=>(i.name+' '+i.blurb).toLowerCase().includes(s)),f=fam();
+ return l.length?l.map(i=>`<label class="card"><img loading="lazy" src="thumbs/${i.id}.jpg" alt=""><input type="checkbox" data-app="${i.id}" ${P.apps.has(i.id)?'checked':''}><div><b>${esc(i.name)}</b>${esc(i.blurb)}<br>${S.installed[i.id]?'<span class="tag">Installed</span>':''}${i.fit[f]===1?`<span class="tag hot">Heavy for a Pi ${f==='4'?'4/400':'5/500'}</span>`:''}${i.big?`<span class="tag hot">Big download</span>`:''}${i.net?'<span class="tag">Needs internet</span>':''}</div></label>`).join(''):'<p>Nothing matches that search.</p>'}
+function list(c,title){const k=S.catalog.categories.find(x=>x.id===c);return `${title?`<h1>${title}</h1>`:''}<p class="lead">${k.blurb}</p><div class="tools"><input type="search" placeholder="Search" aria-label="Search" id="q" value="${esc(q)}"><button class="btn sm" data-a="all" data-v="${c}">Pick all</button><button class="btn sm" data-a="none" data-v="${c}">Clear</button></div><div class="grid" id="grid">${cards(c)}</div>`}
+function draw(top){const m=$('#main'),y=m.scrollTop,i=STEPS.findIndex(s=>s[0]===page),busy=job&&!job.done;
+ $('#nav').innerHTML=`<div class="brand"><img src="web/icon.png" alt="">Raspberry Pi Installer Portal</div><button data-a="go" data-v="home" ${page==='home'?'aria-current="step"':''}><i>π</i>This Pi</button>`+STEPS.map((s,n)=>`<button data-a="go" data-v="${s[0]}" class="${page!=='home'&&i>n?'did':''}" ${page===s[0]?'aria-current="step"':''} ${n>1&&!P.profile?'disabled':''}><i>${n+1}</i>${s[1]}</button>`).join('')+(job?`<button data-a="go" data-v="job" ${page==='job'?'aria-current="step"':''}><i>${busy?'…':'✓'}</i>Progress</button>`:'')+`<div class="about">${preview?'Preview: nothing here changes your computer.':S.demo?'Demo: nothing is changed.':esc(S.board.model)}</div>`;
+ m.innerHTML=(preview?`<div class="cmd" style="margin-bottom:24px"><code>${ONE}</code><button class="btn sm" data-a="copy" style="color:var(--ink)">Copy</button></div>`:'')+V[page]();if(top){m.scrollTop=0}else m.scrollTop=y;
+ const n=P.apps.size;let b='';
+ if(page==='home')b='<button class="btn" data-a="quit">Close portal</button><span class="sp"></span><button class="btn go" data-a="go" data-v="pi">Add games and apps</button>';
+ else if(page==='job')b=job.done?`<button class="btn" data-a="refresh">Back to this Pi</button><span class="sp"></span>${job.reboot?'<button class="btn go" data-a="reboot">Restart the Pi now</button>':''}`:'<span class="dim">Working. The rest carries on if one app fails.</span><span class="sp"></span><button class="btn" data-a="stop">Stop after this one</button>';
+ else b=(i>0?'<button class="btn" data-a="back">Back</button>':'')+`<span class="dim">${P.profile?`${n} picked`:''}</span><span class="sp"></span>`+(page==='go'?`<button class="btn go" data-a="install" ${busy?'disabled':''}>Install</button>`:`<button class="btn go" data-a="next" ${(page==='use'&&!P.profile)||(page==='pi'&&!P.pick)?'disabled':''}>Next</button>`);
+ $('#bar').innerHTML=b;if(page==='job')logFill()}
+let lines=[];function logFill(){const l=$('#log');if(l){l.textContent=lines.slice(-1500).join('\n');l.scrollTop=l.scrollHeight}}
+function show(p){page=p;q='';draw(true);$('#main').focus({preventScroll:true});if(p==='home'&&!upd&&!preview)check()}
+async function check(){try{upd=await api('check')}catch(e){upd={apps:[],offline:true}}if(page==='home')draw()}
+async function poll(){try{const r=await api('job?since='+lines.length);if(!r)return;lines.push(...r.lines);const ch=!job||JSON.stringify([job.steps,job.done])!==JSON.stringify([r.steps,r.done]);job=r;if(page==='job'){if(ch)draw();else logFill()}
+ if(!r.done)setTimeout(poll,900);else{S=await api('state');upd=null}}catch(e){toast('Lost contact with the portal. Is its terminal window still open?');setTimeout(poll,4000)}}
+function fake(t,names){lines=[];job={title:t,done:false,reboot:true,steps:names.map((n,i)=>({id:i,name:n,status:'wait',error:''}))};show('job');let i=0;(function f(){if(i)job.steps[i-1].status='ok';if(i<names.length){job.steps[i].status='run';lines.push('==> '+names[i]);i++;setTimeout(f,350)}else job.done=true;if(page==='job')draw()})()}
+async function begin(path,body,title,names){if(preview)return fake(title,names);try{await api(path,body);lines=[];job=null;const r=await api('job');job={...r,lines:[]};page='job';draw(true);poll()}catch(e){toast(e.message)}}
+const A={
+ go:d=>show(d.v),back:()=>show(STEPS[STEPS.findIndex(s=>s[0]===page)-1][0]),next:()=>show(STEPS[STEPS.findIndex(s=>s[0]===page)+1][0]),
+ pick:d=>{P.pick=d.v;if(P.profile)for(const i of [...P.apps])if(!byId(i).fit[fam()])P.apps.delete(i);draw()},
+ sp:d=>{P.tm[d.k]=d.v===''?null:+d.v;draw()},use:d=>{P.profile=d.v;usePreset();draw()},tab:d=>{tab=d.v;q='';draw()},
+ all:d=>{items(d.v).forEach(i=>{if((i.name+' '+i.blurb).toLowerCase().includes(q.toLowerCase()))P.apps.add(i.id)});draw()},none:d=>{items(d.v).forEach(i=>P.apps.delete(i.id));draw()},
+ install(){const need=[...P.apps].some(i=>(byId(i).ask||[]).includes('password'));if(need&&(P.ans.password||'').length<4){toast('Pick a password of at least 4 characters first.');$('[data-f=password]')?.focus();return}
+  const has=P.tm.install||S.taskmgr;begin('install',{profile:P.profile,apps:[...P.apps],settings:[...P.set],autostart:P.autostart,answers:P.ans,taskmgr:{...P.tm,cpu:has?P.tm.cpu:null,gpu:has?P.tm.gpu:null,full:has&&P.tm.full,nvme:has&&P.tm.nvme}},'Setting up your Pi',['Update Raspberry Pi OS',...(P.tm.install?['RPi Task Manager']:[]),...[...P.apps].map(i=>byId(i).name),'Desktop folders and icons',...(P.tm.cpu!==null||P.tm.gpu!==null?['Speed settings']:[])])},
+ update:()=>begin('update',{},'Updating everything',['Raspberry Pi OS and every installed program','RPi Task Manager']),
+ remove(d){if(confirm(`Remove ${byId(d.id).name}? Anything you saved in its folder stays.`))begin('remove',{id:d.id},'Removing',['Remove'])},
+ open:d=>preview?0:api('open',{id:d.id}).catch(e=>toast(e.message)),stop:()=>{preview||api('stop',{});toast('It will stop after the one it’s working on.')},
+ reboot(){if(preview)return toast('This is the preview.');if(confirm('Restart the Pi now? Save your work in other windows first.'))api('reboot',{}).then(()=>{$('#main').innerHTML='<h1>Restarting…</h1><p class="lead">You can close this window.</p>'}).catch(e=>toast(e.message))},
+ async refresh(){if(!preview)S=await api('state');P.apps.clear();P.profile=null;Object.assign(P.tm,{install:!S.taskmgr,cpu:null,gpu:null,full:false,nvme:false,ai:false});upd=null;show('home')},
+ quit:()=>preview?0:api('quit',{}).then(()=>{document.body.innerHTML='<main><h1>Portal closed</h1><p>You can close this window.</p></main>'}).catch(e=>toast(e.message)),
+ copy:()=>navigator.clipboard.writeText(ONE).then(()=>toast('Copied. Paste it into a Terminal on your Pi.'))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
+document.addEventListener('change',e=>{const d=e.target.dataset,c=e.target.checked;if(d.app){c?P.apps.add(d.app):P.apps.delete(d.app);const y=$('#bar .dim');if(y)y.textContent=`${P.apps.size} picked`}else if(d.c){P.tm[d.c]=c;draw()}else if(d.s==='autostart')P.autostart=c;else if(d.s)c?P.set.add(d.s):P.set.delete(d.s)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#grid').innerHTML=cards(page==='games'?'games':tab)}else if(e.target.dataset.f)P.ans[e.target.dataset.f]=e.target.value});
+document.addEventListener('toggle',e=>{if(e.target.id==='det')wide.log=e.target.open},true);
+(async()=>{try{if(!token)throw 0;S=await api('state')}catch(e){
+  if(token&&e.message&&/icon/.test(e.message)){document.body.innerHTML='<main><h1>This page has expired</h1><p>Open Pi Installer Portal from its icon again.</p></main>';return}
+  preview=true;S={board:{model:'Preview',family:null,pick:null,host:'raspberrypi',ip:'',free_gb:0},catalog:await(await fetch('catalog.json')).json(),installed:{},taskmgr:'',demo:true}}
+ P.pick=S.board.pick||(preview?'500':null);P.tm.install=!S.taskmgr;if(S.job){page='job';job={title:'',steps:[],done:false};await poll();}else show(Object.keys(S.installed).length||S.taskmgr&&S.profile?'home':'pi')})();
+setInterval(()=>{if(!preview&&S&&(!job||job.done)&&token)api('job?since='+lines.length).catch(()=>{})},60000);
+</script></body></html>

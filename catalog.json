@@ -1,0 +1,2105 @@
+{
+ "version": 1,
+ "owner": "hardwaremack-prog",
+ "categories": [
+  {
+   "id": "games",
+   "name": "Games",
+   "folder": "Games",
+   "blurb": "Every game that runs on this Pi."
+  },
+  {
+   "id": "apps",
+   "name": "Apps",
+   "folder": "Apps",
+   "blurb": "Music, museums, calculators, retro computers and more."
+  },
+  {
+   "id": "office",
+   "name": "Office",
+   "folder": "Office",
+   "blurb": "Spreadsheets, documents and slides."
+  },
+  {
+   "id": "tools",
+   "name": "Pi tools",
+   "folder": "Pi Tools",
+   "blurb": "Keep the Pi quick and healthy."
+  },
+  {
+   "id": "server",
+   "name": "Server apps",
+   "folder": "Server",
+   "blurb": "For the whole house, running on this Pi."
+  },
+  {
+   "id": "maker",
+   "name": "Maker links",
+   "folder": "Maker",
+   "blurb": "Web flashers and projects. These open on the web."
+  }
+ ],
+ "items": [
+  {
+   "id": "sim-fish",
+   "name": "Sim Fish",
+   "cat": "games",
+   "kind": "html",
+   "repo": "sim-fish",
+   "blurb": "Eat smaller fish, dodge bigger ones and sharks. Chain combos and dive through 7 ocean zones.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "stuntcopter",
+   "name": "StuntCopter",
+   "cat": "games",
+   "kind": "html",
+   "repo": "StuntCopter",
+   "blurb": "Drop the stuntman onto the moving cart.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "missile-command",
+   "name": "Missile Command",
+   "cat": "games",
+   "kind": "html",
+   "repo": "Missile-Command",
+   "blurb": "Protect your cities from incoming missiles.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "frogger",
+   "name": "Frogger",
+   "cat": "games",
+   "kind": "html",
+   "repo": "Frogger",
+   "blurb": "The arcade classic in crisp 1980s Macintosh black and white. Get home across the road and the river.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "airborne",
+   "name": "Airborne!",
+   "cat": "games",
+   "kind": "html",
+   "repo": "Airborne",
+   "blurb": "Remake of the 1984 Mac arcade game: hold off the planes, choppers and paratroopers.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "sammy-snake",
+   "name": "Sammy the Snake 3D",
+   "cat": "games",
+   "kind": "html",
+   "repo": "Sammy-the-Snake-3D",
+   "blurb": "Sammy loves sandwiches, now in 3D.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "net": true,
+   "gpu": true
+  },
+  {
+   "id": "mp-battle-arena",
+   "name": "MP Battle Arena",
+   "cat": "games",
+   "kind": "html",
+   "repo": "MP-Battle-Arena",
+   "blurb": "Multiplayer gun game by Charlie J Phillips. Pick a gun and play friends online.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "net": true,
+   "gpu": true
+  },
+  {
+   "id": "dead-mall-400",
+   "name": "Dead Mall Arena (Pi 400 edition)",
+   "cat": "games",
+   "kind": "html",
+   "repo": "dead-mall-arena",
+   "blurb": "3D shooter in an abandoned 90s mall overrun by aliens, tuned for the Pi 400.",
+   "fit": {
+    "4": 2,
+    "5": 0
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "arena-RPI400-version.html"
+   ],
+   "entry": "arena-RPI400-version.html",
+   "net": true,
+   "gpu": true
+  },
+  {
+   "id": "dead-mall-arena",
+   "name": "Dead Mall Arena LAN",
+   "cat": "games",
+   "kind": "run",
+   "repo": "dead-mall-arena",
+   "blurb": "LAN Edition: 3D shooter in an abandoned mall with Pi 500 graphics. Play alone or with everyone on your Wi-Fi, even the AMD 395 PC.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "path": "lan-edition",
+   "skip": [
+    "downloads/",
+    "screenshots/"
+   ],
+   "cmd": "sh start-pi.sh",
+   "gpu": true
+  },
+  {
+   "id": "station-blackout",
+   "name": "Station Blackout",
+   "cat": "games",
+   "kind": "html",
+   "repo": "station-blackout",
+   "blurb": "First-person survival at Fukushima Daiichi, March 2011. Built for the Pi 400.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "gpu": true
+  },
+  {
+   "id": "fernlight-hollow",
+   "name": "Fernlight Hollow",
+   "cat": "games",
+   "kind": "html",
+   "repo": "fernlight-hollow",
+   "blurb": "A low-poly nature valley made for the Pi 500: river, deer, fireflies, day and night. Stay out of the Blackwood.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "gpu": true
+  },
+  {
+   "id": "fernlight-frostfall",
+   "name": "Fernlight Frostfall",
+   "cat": "games",
+   "kind": "html",
+   "repo": "fernlight-frostfall",
+   "blurb": "Survival: reach the mountain cabin, gather firewood and light the stove before the 2 AM icy gale freezes the forest.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "gpu": true
+  },
+  {
+   "id": "frostfall-cabins",
+   "name": "Frostfall Cabins",
+   "cat": "games",
+   "kind": "run",
+   "repo": "frostfall-cabins",
+   "blurb": "LAN multiplayer: five cabins on one mountain. Split up, haul firewood and keep every stove lit through the 2 AM icy gale together.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "cmd": "sh start-pi.sh",
+   "terminal": true,
+   "skip": [
+    "screenshots/"
+   ]
+  },
+  {
+   "id": "ember-valley",
+   "name": "Ember Valley",
+   "cat": "games",
+   "kind": "html",
+   "repo": "ember-valley",
+   "blurb": "Realistic 3D valley at golden hour. Made for a big gaming PC, so pick Low graphics on a Pi.",
+   "fit": {
+    "4": 1,
+    "5": 1
+   },
+   "pick": [],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "net": true,
+   "gpu": true
+  },
+  {
+   "id": "dusk-glider",
+   "name": "Dusk Glider",
+   "cat": "games",
+   "kind": "html",
+   "repo": "dusk-glider",
+   "blurb": "Skim a glowing sea at sundown, fly through rings and dodge crystal spires. Made for the iPhone 14.",
+   "fit": {
+    "4": 1,
+    "5": 1
+   },
+   "pick": [],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "gpu": true
+  },
+  {
+   "id": "blockscape",
+   "name": "Blockscape",
+   "cat": "games",
+   "kind": "html",
+   "repo": "blockscape",
+   "blurb": "Build and explore a blocky voxel world.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "blockscape.html"
+   ],
+   "entry": "blockscape.html",
+   "net": true,
+   "gpu": true
+  },
+  {
+   "id": "realm-wars",
+   "name": "Realmshold",
+   "cat": "games",
+   "kind": "html",
+   "repo": "realm-wars",
+   "blurb": "Defend the frontier in a fantasy war.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "realm-wars-final-b3.html"
+   ],
+   "entry": "realm-wars-final-b3.html",
+   "net": true
+  },
+  {
+   "id": "blueprint-city",
+   "name": "Blueprint City",
+   "cat": "games",
+   "kind": "html",
+   "repo": "blueprint-city",
+   "blurb": "Plan and grow your own city.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "blueprint_city_10.html"
+   ],
+   "entry": "blueprint_city_10.html"
+  },
+  {
+   "id": "brainrot-heist",
+   "name": "Brainrot Heist",
+   "cat": "games",
+   "kind": "html",
+   "repo": "brainrot-heist",
+   "blurb": "Pull goofy characters through the portal, park them for cash and raid other bases.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "brainrot-heist.html"
+   ],
+   "entry": "brainrot-heist.html"
+  },
+  {
+   "id": "deep-drill",
+   "name": "Deep Drill",
+   "cat": "games",
+   "kind": "html",
+   "repo": "drill-game",
+   "blurb": "Drive your rig underground, haul ore back up and upgrade as you go deeper.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "drill_game-final-b1.html"
+   ],
+   "entry": "drill_game-final-b1.html"
+  },
+  {
+   "id": "checkers-3d",
+   "name": "Checkers 3D",
+   "cat": "games",
+   "kind": "html",
+   "repo": "checkers-3d",
+   "blurb": "Classic checkers on a 3D board.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "checkers-3d.html"
+   ],
+   "entry": "checkers-3d.html",
+   "net": true
+  },
+  {
+   "id": "macbandit",
+   "name": "MacBandit",
+   "cat": "games",
+   "kind": "html",
+   "repo": "macbandit",
+   "blurb": "Pull the lever on a retro slot machine.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "macbandit.html"
+   ],
+   "entry": "macbandit.html"
+  },
+  {
+   "id": "akkanoid",
+   "name": "Akkanoid",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Bounce the ball and smash every brick.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/akkanoid/akkanoid.html"
+   ],
+   "entry": "games/akkanoid/akkanoid.html"
+  },
+  {
+   "id": "block-boy",
+   "name": "Block Boy",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Falling-block puzzles, handheld style.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/block-boy/gb-tetris_1.html"
+   ],
+   "entry": "games/block-boy/gb-tetris_1.html"
+  },
+  {
+   "id": "space-invaders",
+   "name": "Space Invaders",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Hold the line against the alien waves.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/space-invaders/space-invaders.html"
+   ],
+   "entry": "games/space-invaders/space-invaders.html"
+  },
+  {
+   "id": "choplifter",
+   "name": "Choplifter",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Fly the chopper and rescue the hostages.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/choplifter/choplifter.html"
+   ],
+   "entry": "games/choplifter/choplifter.html"
+  },
+  {
+   "id": "paper-route",
+   "name": "Paper Route",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Ride your bike and land the papers.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/paper-route/paperboy.html"
+   ],
+   "entry": "games/paper-route/paperboy.html"
+  },
+  {
+   "id": "wolf3d",
+   "name": "Wolf3D",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Old-school 3D maze action.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/wolf3d/wolf3d-final -b2.html"
+   ],
+   "entry": "games/wolf3d/wolf3d-final -b2.html"
+  },
+  {
+   "id": "number-munchers",
+   "name": "Number Munchers",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Munch the right numbers, dodge the Troggles.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/number-munchers/number_munchers_3.html"
+   ],
+   "entry": "games/number-munchers/number_munchers_3.html"
+  },
+  {
+   "id": "oregon-trail",
+   "name": "The Trail, 1847",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Lead your wagon west and survive the trail.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/oregon-trail/oregon-trail-final b2.html"
+   ],
+   "entry": "games/oregon-trail/oregon-trail-final b2.html"
+  },
+  {
+   "id": "hal",
+   "name": "HAL 9000",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "hal-9000",
+   "blurb": "Talk with HAL. He might even sing Daisy Bell.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "HAL Standalone.html"
+   ],
+   "entry": "HAL Standalone.html"
+  },
+  {
+   "id": "winamp",
+   "name": "Winamp",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "Winamp-Reconstructed",
+   "blurb": "It really whips. Play your music.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "midi-jukebox",
+   "name": "Liked Songs MIDI Jukebox",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "liked-songs-midi-jukebox",
+   "blurb": "Plays MIDI versions of 230 Liked Songs, right in the browser.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html",
+    "songs.json"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "recital",
+   "name": "The Recital",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "classical-recital-player",
+   "blurb": "Classical pieces played by a synth.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "classical-recital-player.html"
+   ],
+   "entry": "classical-recital-player.html",
+   "net": true
+  },
+  {
+   "id": "ti84",
+   "name": "TI-84 Calculator",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "TI84-Style-Calculator",
+   "blurb": "A graphing calculator you click like the real thing, with demos and a 3D game.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "circuit-lab",
+   "name": "Circuit Lab",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "circuit-lab",
+   "blurb": "Build and test electronic circuits.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "circuit-lab-b10.html"
+   ],
+   "entry": "circuit-lab-b10.html"
+  },
+  {
+   "id": "engine-dyno",
+   "name": "Engine Dyno 3D",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "Engine-Dyno-3D",
+   "blurb": "Adam's 3D engine dynamometer: build it, rev it and watch the flames.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html",
+   "net": true,
+   "gpu": true
+  },
+  {
+   "id": "subwoofer-dyno",
+   "name": "Subwoofer Dyno",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "Subwoofer-Dyno",
+   "blurb": "Pick a sub, amp and box, then make a pull from 15 to 200 Hz.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "macbasic",
+   "name": "MacBASIC",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "macbasic",
+   "blurb": "Write your own BASIC programs on a green-phosphor screen.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "macbasic-final-b1.html"
+   ],
+   "entry": "macbasic-final-b1.html"
+  },
+  {
+   "id": "macos6",
+   "name": "System 6",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "A classic black-and-white Mac desktop.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "apps/macos6/macos6_4.html"
+   ],
+   "entry": "apps/macos6/macos6_4.html"
+  },
+  {
+   "id": "dos286",
+   "name": "PC/AT 286",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "dos-286-emulator",
+   "blurb": "Boot up an old-school DOS computer.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "dos286-emulator.html"
+   ],
+   "entry": "dos286-emulator.html"
+  },
+  {
+   "id": "real-dos",
+   "name": "Real DOS",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "dos-286-emulator",
+   "blurb": "Real DOSBox running in the browser.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "real-dos-jsdos.html"
+   ],
+   "entry": "real-dos-jsdos.html",
+   "net": true
+  },
+  {
+   "id": "crt-linux",
+   "name": "CRT Linux",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "crt-linux",
+   "blurb": "A real Linux running on a glowing CRT.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "crt-linux-b3.html"
+   ],
+   "entry": "crt-linux-b3.html",
+   "net": true
+  },
+  {
+   "id": "crt-powershell",
+   "name": "CRT PowerShell",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "crt-powershell",
+   "blurb": "A retro green-screen command shell.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "crt_powershell.html"
+   ],
+   "entry": "crt_powershell.html"
+  },
+  {
+   "id": "matrix-rain",
+   "name": "Matrix Rain",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "matrix-rain",
+   "blurb": "Green code raining down the screen.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "matrix-rain_1.html"
+   ],
+   "entry": "matrix-rain_1.html"
+  },
+  {
+   "id": "pi-museum",
+   "name": "Raspberry Pi Museum",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "raspberry-pi-museum",
+   "blurb": "Every Raspberry Pi from the 2012 Model B to the Pi 500+: specs, hacks, fixes, GPIO map, speed and AI tokens/s.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "mac68k-museum",
+   "name": "68K Mac Museum",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "68k-mac-museum",
+   "blurb": "Every 68K Mac from the 128K to the PowerBook 190: specs, repair fixes, upgrades, overclocks and accessories.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html",
+    "68k-mac-museum-icon.png"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "ham-museum",
+   "name": "Ham Radio Museum",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "ham-radio-museum",
+   "blurb": "50 ham rigs from boatanchors to SDRs: issues, mods, prices, best buys, bands, antennas, amps and an offline toolkit.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "keeper-cars",
+   "name": "Keeper Cars",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "Keeper-Cars",
+   "blurb": "28 used cars that last and are cheap to fix: 5- and 10-year costs, specs, part prices, test-drive checklist and a deal checker.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "last-pantry",
+   "name": "Last Pantry",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "last-pantry",
+   "blurb": "Offline-friendly map for finding food: game, crops, orchards, nut trees and wild greens.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html",
+    "icon-192.png",
+    "apple-touch-icon.png",
+    "manifest.webmanifest",
+    "sw.js"
+   ],
+   "entry": "index.html",
+   "net": true
+  },
+  {
+   "id": "skid-scout",
+   "name": "Skid Scout",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "skid-scout",
+   "blurb": "Map for finding and tracking pallets, firewood and fuel.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html",
+    "icon-192.png",
+    "apple-touch-icon.png",
+    "manifest.webmanifest",
+    "sw.js"
+   ],
+   "entry": "index.html",
+   "net": true
+  },
+  {
+   "id": "what-can-you-do",
+   "name": "What Can You Do with AI?",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "what-can-you-do-with-ai",
+   "blurb": "A hands-on simulator: you dream it, Claude builds it.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "latch",
+   "name": "Latch",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "latch",
+   "blurb": "An offline password safe in a single page. Your vault file stays with you.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation",
+    "server"
+   ],
+   "files": [
+    "index.html"
+   ],
+   "entry": "index.html"
+  },
+  {
+   "id": "dns-status",
+   "name": "World Internet Health",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "dns-status",
+   "blurb": "See how the internet looks from your connection right now.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "dns-status4.html"
+   ],
+   "entry": "dns-status4.html",
+   "net": true
+  },
+  {
+   "id": "weather",
+   "name": "Weather Monitor",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "weather-monitor",
+   "blurb": "Temperatures around the country, refreshed every minute.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "Weather Monitor.html"
+   ],
+   "entry": "Weather Monitor.html",
+   "net": true
+  },
+  {
+   "id": "network-monitor",
+   "name": "Network Monitor",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "network-monitor",
+   "blurb": "Watch your network traffic.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "network-monitor_1.html"
+   ],
+   "entry": "network-monitor_1.html"
+  },
+  {
+   "id": "drift-backup",
+   "name": "Drift Backup",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "drift-backup",
+   "blurb": "Backup that skips duplicate files. This is the browser version.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "drift-backup-app-final-b1.html"
+   ],
+   "entry": "drift-backup-app-final-b1.html"
+  },
+  {
+   "id": "afs-dispatch",
+   "name": "AFS Dispatch",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Field dispatch board.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "apps/afs-dispatch/afs-dispatch.html"
+   ],
+   "entry": "apps/afs-dispatch/afs-dispatch.html"
+  },
+  {
+   "id": "shelf-tour",
+   "name": "The Shelf Tour",
+   "cat": "apps",
+   "kind": "html",
+   "repo": "the-shelf",
+   "blurb": "Your home-network hub, like a home SharePoint for every device in the house. Tour it here; it installs on its own.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "docs/the-shelf-tour.html",
+    "docs/shrink/photo.js",
+    "docs/shrink/promo.js",
+    "docs/shrink/shrink.js",
+    "docs/shrink/zip.js"
+   ],
+   "entry": "docs/the-shelf-tour.html"
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "pip",
+   "blurb": "Offline voice assistant. Talk through your headset; Pip answers out loud, all on this Pi.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [],
+   "big": "Downloads 1.5 to 3.5 GB",
+   "inplace": "~/Pip",
+   "script": "install.sh",
+   "desktop": [
+    "Pip.desktop",
+    "pip-voice.desktop"
+   ],
+   "extra_desktop": [
+    "Update Pip.desktop"
+   ],
+   "update": "update.sh"
+  },
+  {
+   "id": "halo-studio",
+   "name": "Halo Studio",
+   "cat": "apps",
+   "kind": "run",
+   "repo": "halo-studio",
+   "blurb": "Image editor with layers, batch thumbnails, GIFs and 3D-print models. First start downloads its parts.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [],
+   "cmd": "bash start.sh",
+   "terminal": true,
+   "apt": [
+    "python3-venv"
+   ],
+   "skip": [
+    "screenshots/"
+   ]
+  },
+  {
+   "id": "cutwise",
+   "name": "Cutwise",
+   "cat": "apps",
+   "kind": "run",
+   "repo": "cutwise",
+   "blurb": "Easy video editor: removes silences and ums, writes captions, splits scenes. Happiest on a fast PC.",
+   "fit": {
+    "4": 1,
+    "5": 1
+   },
+   "pick": [],
+   "cmd": "bash start.sh",
+   "terminal": true,
+   "apt": [
+    "python3-venv",
+    "ffmpeg"
+   ],
+   "skip": [
+    "screenshots/"
+   ]
+  },
+  {
+   "id": "spindle",
+   "name": "Spindle",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "spindle",
+   "blurb": "Smart CD ripper for burnt discs: identify, even out the volume, tag and add album art. Needs a USB CD drive.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "setup-pi.sh",
+   "inplace": "@",
+   "desktop": [
+    "spindle.desktop"
+   ]
+  },
+  {
+   "id": "meshtap",
+   "name": "MeshTap",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "Heltec-Meshtastic-Tap",
+   "blurb": "See everything going through your Meshtastic radio: live packets, every node heard, signal and hops, saved to disk. USB, WiFi or Bluetooth.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install-pi.sh",
+   "inplace": "@",
+   "desktop": [
+    "meshtap.desktop"
+   ],
+   "done": "MeshTap is installed"
+  },
+  {
+   "id": "meshmule",
+   "name": "MeshMule",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "meshmule",
+   "blurb": "Meshtastic dashboard that queues messages and delivers them when your friend is back in range.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install_pi.sh",
+   "inplace": "@",
+   "port": 8088,
+   "web": "http://localhost:8088"
+  },
+  {
+   "id": "loft8",
+   "name": "LoFT8",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "Heltec-FT8",
+   "blurb": "FT8 from your Meshtastic LoRa board, with a decoder.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "path": "app",
+   "script": "install-pi.sh",
+   "inplace": "@",
+   "desktop": [
+    "loft8.desktop"
+   ]
+  },
+  {
+   "id": "lopsk",
+   "name": "LoPSK",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "Heltec-PSK31",
+   "blurb": "PSK31 from your Meshtastic LoRa board, with a decoder.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "path": "app",
+   "script": "install-pi.sh",
+   "inplace": "@",
+   "desktop": [
+    "lopsk.desktop"
+   ]
+  },
+  {
+   "id": "ir-pilot",
+   "name": "IR Pilot",
+   "cat": "apps",
+   "kind": "run",
+   "repo": "IR-Pilot",
+   "blurb": "Easy-button SSH for Cisco IR1101 routers, with a live dashboard.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "cmd": "bash start_ir_pilot.sh",
+   "terminal": true,
+   "apt": [
+    "python3-tk",
+    "python3-venv"
+   ]
+  },
+  {
+   "id": "claude-pulse",
+   "name": "Claude Pulse",
+   "cat": "apps",
+   "kind": "script",
+   "repo": "claude-pulse",
+   "blurb": "Dashboard for Claude status, model speed and usage resets.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "env": {
+    "CLAUDE_PULSE_NO_PROMPT": "1"
+   },
+   "port": 8787,
+   "desktop": [
+    "claude-pulse.desktop"
+   ]
+  },
+  {
+   "id": "tidy-suite",
+   "name": "Tidy Suite",
+   "cat": "office",
+   "kind": "run",
+   "repo": "tidy-suite",
+   "blurb": "Fifteen friendly apps on one dashboard: spreadsheets, documents, slides, labels, home, health and more. Other computers on your Wi-Fi can use it too.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation",
+    "server"
+   ],
+   "cmd": "python3 tidy_server.py",
+   "terminal": true,
+   "port": 8780,
+   "service": "python3 tidy_server.py --no-browser",
+   "skip": [
+    "screenshot.png"
+   ]
+  },
+  {
+   "id": "tidy",
+   "name": "Tidy (spreadsheets)",
+   "cat": "office",
+   "kind": "html",
+   "repo": "tidy",
+   "blurb": "Spreadsheets that explain themselves.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "tidy-final-b34.html"
+   ],
+   "entry": "tidy-final-b34.html",
+   "net": true
+  },
+  {
+   "id": "neat",
+   "name": "Neat (documents)",
+   "cat": "office",
+   "kind": "html",
+   "repo": "neat",
+   "blurb": "Write and print documents.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "neat-standalone.html"
+   ],
+   "entry": "neat-standalone.html"
+  },
+  {
+   "id": "spruce",
+   "name": "Spruce (slides)",
+   "cat": "office",
+   "kind": "html",
+   "repo": "spruce",
+   "blurb": "Make slideshows.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "files": [
+    "spruce-standalone.html"
+   ],
+   "entry": "spruce-standalone.html"
+  },
+  {
+   "id": "tessera",
+   "name": "Tessera Office",
+   "cat": "office",
+   "kind": "link",
+   "repo": "tessera-office",
+   "blurb": "Ten office apps on one page that open and save real Office files. Opens on the web.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "url": "https://hardwaremack-prog.github.io/tessera-office/",
+   "net": true
+  },
+  {
+   "id": "pisnip",
+   "name": "PiSnip",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "pisnip",
+   "blurb": "A Snipping Tool for the Pi: snip, mark up, read text and record the screen. Print Screen starts a snip.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "pisnip.desktop",
+    "snipping-tool.desktop"
+   ]
+  },
+  {
+   "id": "pistartup",
+   "name": "PiStartup",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "Pi-Startup",
+   "blurb": "See everything that starts with your Pi and switch it off or back on.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "pistartup.desktop"
+   ]
+  },
+  {
+   "id": "lag-meter",
+   "name": "Lag Meter",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "pi-lag-meter",
+   "blurb": "Is the Pi lagging when you type or move the mouse? Says whether, and why.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "pi-lag-meter.desktop"
+   ]
+  },
+  {
+   "id": "pidirstat",
+   "name": "PiDirStat",
+   "cat": "tools",
+   "kind": "run",
+   "repo": "pidirstat",
+   "blurb": "See what's filling your SD card or drive: folder tree, file types and a WinDirStat block map.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation",
+    "server"
+   ],
+   "cmd": "python3 pidirstat.py / --host 127.0.0.1 --open",
+   "terminal": true,
+   "port": 8088
+  },
+  {
+   "id": "sd-validator",
+   "name": "SD Card Validator",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "Modern-Day-SD-Card-Validator",
+   "blurb": "Bit-by-bit SD card test, real speeds, fake-card check and a card catalog.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "script": "install_pi.sh",
+   "desktop": [
+    "sd-validator.desktop"
+   ]
+  },
+  {
+   "id": "rpi400-performance",
+   "name": "RPi400 Performance",
+   "cat": "tools",
+   "kind": "run",
+   "repo": "rpi400-performance",
+   "blurb": "Make a Pi 400 or Pi 4 run as fast as it can: SD card, apps and memory on one screen.",
+   "fit": {
+    "4": 2,
+    "5": 0
+   },
+   "pick": [
+    "workstation"
+   ],
+   "cmd": "bash start.sh",
+   "port": 8420
+  },
+  {
+   "id": "overdrive",
+   "name": "Overdrive",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "overdrive",
+   "blurb": "Pi 500 hardware showcase: CPU, GPU, RAM, power, radios, GPIO and LEDs, and one button that pushes it all for a score.",
+   "fit": {
+    "4": 0,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "script": "install.sh",
+   "args": [
+    "--no-sudo"
+   ],
+   "desktop": [
+    "overdrive.desktop"
+   ]
+  },
+  {
+   "id": "vnc-turbo",
+   "name": "VNC Turbo",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "Pi--VNC-turbo",
+   "blurb": "Finds what makes VNC slow and switches it off, with one-click undo.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "vnc-turbo.desktop"
+   ]
+  },
+  {
+   "id": "wifi-share",
+   "name": "WiFi Share",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "wifi-share",
+   "blurb": "Share the Pi's Wi-Fi through its Ethernet port and see who's plugged in.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "path": "raspberry-pi",
+   "desktop": [
+    "wifi-share.desktop"
+   ]
+  },
+  {
+   "id": "pidroid",
+   "name": "PiDroid Setup",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "Pi-Droid-Setup",
+   "blurb": "Android and Roblox on the Pi 500: checks everything Waydroid needs, fixes it with a button, then gets you into the Play Store.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "env": {
+    "PIDROID_IN_TERM": "1"
+   },
+   "desktop": [
+    "pidroid.desktop"
+   ]
+  },
+  {
+   "id": "pironman-pilot",
+   "name": "Pironman Pilot",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "Pi-Pironman-Pilot-CTRL",
+   "blurb": "Controls the OLED, fans, lights and overclocking of a SunFounder Pironman 5 MAX case. Only for that case.",
+   "fit": {
+    "4": 0,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "root": true,
+   "desktop": [
+    "pironman-pilot.desktop"
+   ]
+  },
+  {
+   "id": "tidy-oled",
+   "name": "Tidy OLED",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "tidy-oled-pi",
+   "blurb": "Weather, news, clocks and games on a small two-color OLED wired to the Pi. Only if you have the screen.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "root": true,
+   "reboot": true,
+   "desktop": [
+    "tidy-oled-remote.desktop",
+    "Tidy OLED Remote.desktop"
+   ]
+  },
+  {
+   "id": "the-shelf",
+   "name": "The Shelf",
+   "cat": "server",
+   "kind": "shelf",
+   "repo": "the-shelf",
+   "blurb": "Your family's own intranet: shared files, notes, chat, music and more for every device on your Wi-Fi.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "port": 8080
+  },
+  {
+   "id": "server-room",
+   "name": "Server Room",
+   "cat": "server",
+   "kind": "script",
+   "repo": "pi-server-suite",
+   "blurb": "A plain-English check-up of this Pi as a server, and what to fix first.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "script": "server-suite/install-server-suite.sh",
+   "args": [
+    "--hub-only"
+   ],
+   "inplace": "@",
+   "desktop": [
+    "Server Room.desktop",
+    "server-room.desktop"
+   ],
+   "skip": [
+    "screenshots/",
+    "thumbs/"
+   ],
+   "port": 8410
+  },
+  {
+   "id": "netpulse",
+   "name": "NetPulse",
+   "cat": "server",
+   "kind": "run",
+   "repo": "netpulse",
+   "blurb": "Up/down board, port checks and PingPlotter-style graphs. Import from Excel.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "cmd": "python3 netpulse.py",
+   "terminal": true,
+   "apt": [
+    "iputils-ping"
+   ],
+   "service": "python3 netpulse.py --lan --no-browser",
+   "port": 8790
+  },
+  {
+   "id": "netsentry",
+   "name": "NetSentry",
+   "cat": "server",
+   "kind": "run",
+   "repo": "netsentry",
+   "blurb": "Real-time network watchdog: every device on your network, and plain-English alerts for intruders, router spoofing and backdoor ports.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "cmd": "bash netsentry.sh",
+   "terminal": true,
+   "apt": [
+    "iputils-ping"
+   ],
+   "service": "python3 netsentry.py --no-browser",
+   "port": 8775
+  },
+  {
+   "id": "pimesh",
+   "name": "PiMesh",
+   "cat": "server",
+   "kind": "script",
+   "repo": "PiMesh",
+   "blurb": "Link your Pis into a mesh: live dashboard of every member with CPU, temps, memory and link speeds.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "script": "install.sh",
+   "root": true,
+   "port": 8470,
+   "desktop": [
+    "PiMesh.desktop"
+   ],
+   "ask": [
+    "mesh"
+   ]
+  },
+  {
+   "id": "poddeck",
+   "name": "PodDeck",
+   "cat": "server",
+   "kind": "script",
+   "repo": "Pi-PodDeck-GUI",
+   "blurb": "Control panel for Podman containers: start, stop, logs and one-click apps.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "inplace": "@",
+   "port": 8070,
+   "ask": [
+    "password"
+   ],
+   "desktop": [
+    "PodDeck.desktop",
+    "poddeck.desktop"
+   ]
+  },
+  {
+   "id": "piportal",
+   "name": "PiPortal",
+   "cat": "server",
+   "kind": "script",
+   "repo": "Remote-PI-HTML5",
+   "blurb": "See and hear this Pi from any browser, plus stats, files and a terminal.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "port": 6090,
+   "ask": [
+    "password"
+   ],
+   "desktop": [
+    "PiPortal.desktop",
+    "piportal.desktop"
+   ]
+  },
+  {
+   "id": "blueprint-wiki",
+   "name": "Blueprint Wiki",
+   "cat": "server",
+   "kind": "run",
+   "repo": "blueprint-wiki",
+   "blurb": "Your own wiki for projects and prototypes, with pictures, PDFs and a drag-and-drop network and flowchart maker.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "server"
+   ],
+   "cmd": "bash start.sh",
+   "service": "python3 server.py",
+   "skip": [
+    "screenshots/"
+   ]
+  },
+  {
+   "id": "raidforge",
+   "name": "RAID Forge",
+   "cat": "server",
+   "kind": "script",
+   "repo": "Pi-RaidForge",
+   "blurb": "Point-and-click RAID 0, 1, 5, 6 or 10 on a drive HAT (Pi 5) or USB 3 drives: builds, formats and mounts it, with rebuild progress, drive swaps and SMART health.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "script": "install.sh",
+   "desktop": [
+    "raidforge.desktop"
+   ]
+  },
+  {
+   "id": "ponlab",
+   "name": "PON Lab (simulation)",
+   "cat": "server",
+   "kind": "run",
+   "repo": "ponlab",
+   "blurb": "Practice cutting power to AMI meters and timing the outage. Simulation only: for a real relay bench run its own installer.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "cmd": "bash try-sim.sh",
+   "terminal": true,
+   "apt": [
+    "python3-flask"
+   ],
+   "skip": [
+    "screenshots/"
+   ]
+  },
+  {
+   "id": "ponfleet",
+   "name": "PON Fleet",
+   "cat": "server",
+   "kind": "run",
+   "repo": "ponfleet",
+   "blurb": "Control many PON Lab Pis by IP and cut up to 16 meters at the same instant.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "cmd": "bash start-fleet.sh",
+   "terminal": true,
+   "apt": [
+    "python3-flask"
+   ],
+   "skip": [
+    "screenshots/"
+   ]
+  },
+  {
+   "id": "tidyos",
+   "name": "TidyOS for ESP32",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "TidyOS-ESP32",
+   "blurb": "Flash a plain ESP32 into a tiny computer.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/TidyOS-ESP32/",
+   "net": true
+  },
+  {
+   "id": "tidy-pro-plus",
+   "name": "Tidy Pro Plus",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "Tidy-Pro-Plus",
+   "blurb": "Pick-what-you-install flasher for Heltec V3 and V4.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/Tidy-Pro-Plus/",
+   "net": true
+  },
+  {
+   "id": "tidbit",
+   "name": "Tidbit",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "Tidbit",
+   "blurb": "Flasher for the little OLED gadget.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/Tidbit/",
+   "net": true
+  },
+  {
+   "id": "shelf-heltec",
+   "name": "The Shelf for Heltec",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "The-Shelf-Heltec-V4900mhzMesh",
+   "blurb": "Put The Shelf on a Heltec V4, V3 or plain ESP32.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/The-Shelf-Heltec-V4900mhzMesh/",
+   "net": true
+  },
+  {
+   "id": "meterscope",
+   "name": "MeterScope",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "MeterScope",
+   "blurb": "900 MHz troubleshooting tool for Heltec V4 and XIAO S3.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/MeterScope/",
+   "net": true
+  },
+  {
+   "id": "heltec-scout",
+   "name": "Heltec Scout",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "Heltec-Scout",
+   "blurb": "Wi-Fi thumb drive and radio scanner.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/Heltec-Scout/",
+   "net": true
+  },
+  {
+   "id": "esp32-dj",
+   "name": "ESP32 DJ",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "ESP32-DJ",
+   "blurb": "Two-deck MP3 mixer for Heltec boards.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/ESP32-DJ/",
+   "net": true
+  },
+  {
+   "id": "light-show",
+   "name": "ESP32 Light Show",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "ESP32-LightShow16",
+   "blurb": "Flash the 16-LED light show.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/ESP32-LightShow16/flash/",
+   "net": true
+  },
+  {
+   "id": "wled",
+   "name": "WLED Installer",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "WLED-WebInstaller",
+   "blurb": "Your backup copy of the WLED web installer.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/WLED-WebInstaller/",
+   "net": true
+  },
+  {
+   "id": "3d-prints",
+   "name": "3D Prints",
+   "cat": "maker",
+   "kind": "link",
+   "repo": "3D-Prints",
+   "blurb": "All the 3D printing projects in one place.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [],
+   "url": "https://hardwaremack-prog.github.io/3D-Prints/",
+   "net": true
+  }
+ ]
+}

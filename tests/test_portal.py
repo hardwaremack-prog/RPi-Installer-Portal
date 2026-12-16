@@ -1,0 +1,57 @@
+"""Quick checks that need no Pi and no internet:  python3 -m unittest discover tests"""
+import json, os, pathlib, sys, tempfile, unittest
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import portal
+
+
+class Catalog(unittest.TestCase):
+    cat = portal.catalog()
+
+    def test_every_item_is_complete(self):
+        cats = {c["id"] for c in self.cat["categories"]}
+        for i in self.cat["items"]:
+            with self.subTest(i["id"]):
+                self.assertIn(i["cat"], cats)
+                self.assertTrue((ROOT / "thumbs" / f"{i['id']}.jpg").exists() and (ROOT / "icons" / f"{i['id']}.png").exists())
+                need = {"html": "entry", "run": "cmd", "script": "script", "link": "url", "shelf": "port"}[i["kind"]]
+                self.assertIn(need, i)
+                self.assertEqual(set(i["fit"]), {"4", "5"})
+
+    def test_ids_are_unique(self):
+        ids = [i["id"] for i in self.cat["items"]]
+        self.assertEqual(len(ids), len(set(ids)))
+
+
+class Files(unittest.TestCase):
+    def test_update_keeps_changed_settings_and_saved_work(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            old, _ = portal.lay_down({"a.py": (b"1", False), "conf.json": (b"{}", False), "gone.py": (b"x", False)}, d, {})
+            (d / "conf.json").write_text('{"mine":1}'); (d / "save.dat").write_text("work")
+            new, kept = portal.lay_down({"a.py": (b"2", False), "conf.json": (b'{"new":1}', False)}, d, old)
+            self.assertEqual((d / "a.py").read_text(), "2")
+            self.assertEqual(json.loads((d / "conf.json").read_text()), {"mine": 1})
+            self.assertEqual(kept, ["conf.json"])
+            self.assertTrue((d / "save.dat").exists())
+            self.assertFalse((d / "gone.py").exists())
+
+    def test_bad_paths_are_refused(self):
+        for p in ("../x", "/etc/passwd", "a/../../b"):
+            with self.assertRaises(RuntimeError):
+                portal.safe_rel(p)
+
+
+class Plan(unittest.TestCase):
+    def test_speed_without_task_manager_is_skipped(self):
+        portal.board = lambda: {"family": "4", "desktop": True, "nvme": False}
+        portal.tm_version = lambda f: ""
+        j = portal.plan_job(portal.catalog(), {"apps": ["sim-fish", "overdrive", "nope"], "taskmgr": {"cpu": 3}})
+        ids = [s["id"] for s in j.steps]
+        self.assertIn("sim-fish", ids)
+        self.assertNotIn("overdrive", ids)      # Pi 5 family only
+        self.assertNotIn("speed", ids)
+
+
+if __name__ == "__main__":
+    unittest.main()
