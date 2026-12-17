@@ -29,6 +29,9 @@ RUN_FILE = CONF / "running.json"
 MENU = HOME / ".local/share/applications"
 PORT = 8455
 DEMO = False
+BUNDLE = Path(os.environ.get("RPI_PORTAL_BUNDLE", "/usr/share/tidyos/bundle"))    # apps kept on the card (Tidy OS)
+OFFLINE = os.environ.get("RPI_PORTAL_OFFLINE") == "1"                             # install only from that bundle
+TIDY = Path("/usr/share/tidyos/about.json").exists()
 USER = pwd.getpwuid(os.getuid()).pw_name
 KEEP_EXT = (".json", ".ini", ".cfg", ".conf", ".db", ".sqlite", ".toml")      # settings you changed survive an update
 
@@ -133,8 +136,30 @@ def get(url, timeout=60):
         time.sleep(1 + n)
 
 
-def head_sha(owner, repo, timeout=20):
+def bundled():
+    """{repo: commit} for the copies kept on the card."""
+    try:
+        return json.loads((BUNDLE / "shas.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def head_sha(owner, repo, timeout=20, local=True):
     """The newest commit, asked the way git asks, so GitHub's hourly API limit never gets in the way."""
+    have = bundled().get(repo) if local else None
+    if OFFLINE:
+        if have: return have
+        raise RuntimeError("isn't on this card. Connect to the internet and add it from the portal.")
+    try:
+        return newest_sha(owner, repo, timeout)
+    except urllib.error.HTTPError:
+        raise
+    except OSError:
+        if have: return have
+        raise RuntimeError("can't reach GitHub. Check the internet connection.")
+
+
+def newest_sha(owner, repo, timeout=20):
     d = get(f"{GITHUB}/{owner}/{repo}/info/refs?service=git-upload-pack", timeout)
     m = re.search(rb"([0-9a-f]{40}) HEAD", d)
     if not m:
@@ -152,9 +177,12 @@ def safe_rel(p):
 def fetch_files(owner, item, sha):
     """{relative path: (bytes, executable)} for one app."""
     repo = item["repo"]
-    if item.get("files"):
+    card = BUNDLE / f"{repo}.tar.gz"
+    local = card.exists() and bundled().get(repo) == sha
+    if item.get("files") and not local:
         return {f: (get(f"{RAW}/{owner}/{repo}/{sha}/{urllib.parse.quote(f)}"), False) for f in item["files"]}
-    blob = get(f"{GITHUB}/{owner}/{repo}/archive/{sha}.tar.gz", 600)
+    blob = card.read_bytes() if local else get(f"{GITHUB}/{owner}/{repo}/archive/{sha}.tar.gz", 600)
+    want = set(item.get("files", ()))
     root = item["path"].rstrip("/") + "/" if item.get("path") else ""
     skip = tuple(item.get("skip", ())) + (".github/",)
     out = {}
@@ -166,7 +194,7 @@ def fetch_files(owner, item, sha):
             if not rel.startswith(root):
                 continue
             rel = rel[len(root):]
-            if rel.startswith(skip):
+            if rel.startswith(skip) or (want and rel not in want):
                 continue
             out[str(safe_rel(rel))] = (t.extractfile(m).read(), bool(m.mode & 0o100))
     if not out:
@@ -248,6 +276,9 @@ class Job:
 def sh(job, cmd, root=False, cwd=None, env=None, stdin=None, check=True, done=None):
     cmd = [str(c) for c in cmd]
     e = {"DEBIAN_FRONTEND": "noninteractive", "NEEDRESTART_MODE": "a", "PYTHONUNBUFFERED": "1", **(env or {})}
+    if OFFLINE:
+        e.update(PIP_NO_INDEX="1", PIP_FIND_LINKS="/usr/share/tidyos/wheels", npm_config_offline="true",
+                 npm_config_cache=str(HOME / ".npm"), npm_config_audit="false", npm_config_fund="false")
     if root and os.getuid() != 0:
         cmd = ["sudo", "-n", "env", *[f"{k}={v}" for k, v in e.items()], *cmd]
     p = subprocess.Popen(cmd, cwd=cwd, env={**os.environ, **e}, text=True, errors="replace", bufsize=1,
@@ -367,8 +398,8 @@ def add_icons(cat, item, before=()):
 def portal_icons():
     start = dq(HERE / "start.sh")
     ico = HERE / "web/icon.png"
-    a = entry("Pi Installer Portal", "Add games and apps to this Pi", f"bash {start}", ico, True, "System;")
-    b = entry("Update All", "Bring the Pi, every game and every app up to date", f"bash {start} --update-all", HERE / "web/update.png", True, "System;")
+    a = entry("Pi Installer Portal", "Add games and apps to this Pi", f"bash {start}", ico, True, "X-Tidy;System;")
+    b = entry("Update All", "Bring the Pi, every game and every app up to date", f"bash {start} --update-all", HERE / "web/update.png", True, "X-Tidy;System;")
     write_launcher(MENU / "rpi-installer.desktop", a); write_launcher(MENU / "rpi-installer-update.desktop", b)
     if desktop_dir().is_dir() or has_desktop():
         write_launcher(desktop_dir() / "Pi Installer Portal.desktop", a)
@@ -431,7 +462,8 @@ def install_shelf(job, d):
     with tempfile.TemporaryDirectory() as fake:
         (Path(fake) / "xdg-open").write_text("#!/bin/sh\nexit 0\n"); (Path(fake) / "xdg-open").chmod(0o755)
         p = subprocess.Popen(["node", str(d / "installer/install.js")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                             text=True, stdin=subprocess.DEVNULL, env={**os.environ, "PATH": f"{fake}:{os.environ['PATH']}"})
+                             text=True, stdin=subprocess.DEVNULL,
+                             env={**os.environ, "PATH": f"{fake}:{os.environ['PATH']}", **({"npm_config_offline": "true"} if OFFLINE else {})})
         url, box = [], threading.Event()
 
         def pump():
@@ -480,7 +512,7 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
             sh(job, ["bash", item["update"]], cwd=d)
             rec = {**old, "sha": sha}
         else:
-            job.log(f"   Downloading from github.com/{cat['owner']}/{item['repo']}")
+            job.log("   Copying from this card" if OFFLINE else f"   Downloading from github.com/{cat['owner']}/{item['repo']}")
             files = fetch_files(cat["owner"], item, sha)
             missing = [p for p in item.get("apt", []) if not have_pkg(p)]
             if missing:
@@ -637,7 +669,9 @@ def plan_job(cat, plan):
     def remember(j):
         with LOCK:
             st = load_state(); st["profile"] = "server" if server else "workstation"; save_state(st)
-    if "osupdate" in (plan.get("settings") or []):
+    if OFFLINE:
+        pass
+    elif "osupdate" in (plan.get("settings") or []):
         job.step("os", "Update Raspberry Pi OS", os_update)
     else:
         job.step("os", "Refresh the package list", lambda j: sh(j, ["apt-get", "-o", "DPkg::Lock::Timeout=600", "update"], root=True))
@@ -676,7 +710,7 @@ def self_update(job=None, timeout=30):
     """Newest portal and app list from GitHub. True if something changed."""
     if DEMO or not (HERE / ".installed").exists():
         return False
-    sha = head_sha(catalog()["owner"], REPO, timeout)
+    sha = newest_sha(catalog()["owner"], REPO, timeout)
     meta = json.loads(read(HERE / ".installed") or "{}")
     if meta.get("sha") == sha:
         return False
@@ -705,7 +739,7 @@ def check_updates(cat):
 
 def quiet_sha(owner, repo):
     try:
-        return head_sha(owner, repo, 10)
+        return newest_sha(owner, repo, 10)
     except Exception:
         return None
 
@@ -831,7 +865,7 @@ def make_handler(P):
                     c = catalog(); b = board(); st = load_state()
                     return self.send(200, {"board": b, "catalog": {k: c[k] for k in ("owner", "categories", "items")},
                                            "installed": {k: {"at": v.get("at"), "service": v.get("service", False)} for k, v in st["apps"].items()},
-                                           "profile": st["profile"], "taskmgr": tm_version(b["family"]) if b["family"] else "",
+                                           "profile": st["profile"], "tidy": TIDY, "taskmgr": tm_version(b["family"]) if b["family"] else "",
                                            "demo": DEMO, "job": bool(P.job)})
                 if u.path == "/api/job":
                     if not P.job:
@@ -1033,12 +1067,27 @@ def run_text(cat):
         input("\n  Press Enter for the menu. ")
 
 
+def run_plan(plan_file, progress_file):
+    """Install from a saved plan and keep writing how it's going (used by Tidy OS setup)."""
+    plan = json.loads(Path(plan_file).read_text())
+    job = plan_job(catalog(), plan)
+
+    def save():
+        tmp = Path(progress_file + ".tmp"); tmp.write_text(json.dumps(job.view())); os.replace(tmp, progress_file)
+    t = threading.Thread(target=job.run, daemon=True); t.start()
+    while t.is_alive():
+        save(); t.join(0.7)
+    save()
+    return 0
+
+
 def main():
     global DEMO
     ap = argparse.ArgumentParser(description="Raspberry Pi Installer Portal")
     for f in ("text", "update-all", "demo", "list", "self-update", "no-browser", "icons"):
         ap.add_argument("--" + f, action="store_true")
     ap.add_argument("--open", metavar="ID"); ap.add_argument("--install", metavar="ID,ID")
+    ap.add_argument("--plan", metavar="FILE"); ap.add_argument("--progress", metavar="FILE")
     a = ap.parse_args()
     DEMO = a.demo
     if os.getuid() == 0 and not DEMO:
@@ -1048,6 +1097,7 @@ def main():
         except Exception: print("  Couldn't reach GitHub, so using the copy on this Pi.")
         return 0
     if a.icons: return portal_icons()
+    if a.plan: return run_plan(a.plan, a.progress or a.plan + ".progress")
     if a.open: return open_app(a.open)
     cat = catalog()
     if a.list:
