@@ -442,6 +442,7 @@
    "kind": "html",
    "repo": "checkers-3d",
    "blurb": "Classic checkers on a 3D board.",
+    "gpu": true,
    "fit": {
     "4": 2,
     "5": 2
@@ -1471,9 +1472,11 @@
    "id": "tessera",
    "name": "Tessera Office",
    "cat": "office",
-   "kind": "link",
+   "kind": "script",
+   "inplace": "@",
+   "owner": "CharlesPhillips3",
    "repo": "tessera-office",
-   "blurb": "Ten office apps on one page that open and save real Office files. Opens on the web.",
+   "blurb": "Ten office apps that open and save real Word, Excel and PowerPoint files. Works without the internet.",
    "fit": {
     "4": 2,
     "5": 2
@@ -1481,14 +1484,26 @@
    "pick": [
     "workstation"
    ],
-   "url": "https://hardwaremack-prog.github.io/tessera-office/",
-   "net": true
+   "script": "pi/launchers.sh",
+   "args": [
+    "{dir}",
+    "47900"
+   ],
+   "skip": [
+    "docs/",
+    "screenshots/",
+    "server/__pycache__/"
+   ],
+   "desktop": [
+    "tessera-office.desktop"
+   ]
   },
   {
    "id": "pisnip",
    "name": "PiSnip",
    "cat": "tools",
    "kind": "script",
+   "owner": "CharlesPhillips3",
    "repo": "pisnip",
    "blurb": "A Snipping Tool for the Pi: snip, mark up, read text and record the screen. Print Screen starts a snip.",
    "fit": {
@@ -1502,6 +1517,34 @@
    "desktop": [
     "pisnip.desktop",
     "snipping-tool.desktop"
+   ]
+  },
+  {
+   "id": "launch-fixer",
+   "name": "Launch Fixer",
+   "cat": "tools",
+   "kind": "script",
+   "owner": "CharlesPhillips3",
+   "repo": "raspberry-pi-launch-fixer",
+   "blurb": "Stops the \"Execute, Open or Cancel\" question on Desktop icons, and makes new icons.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "skip": [
+    "screenshots/",
+    "__pycache__/"
+   ],
+   "apt": [
+    "python3-tk"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "Launch-Fixer.desktop",
+    "launch-fixer.desktop"
    ]
   },
   {

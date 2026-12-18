@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Starting…</title><style>html{background:#111;color-scheme:dark}</style>
+<script>
+// Opens a game in a 1080p window, whatever size the last one was. A screen that 1080p would fill gets a smaller window.
+const go=new URLSearchParams(location.search).get('go')||'';
+if(/^file:/.test(go)){
+  const d=devicePixelRatio||1,W=screen.availWidth,H=screen.availHeight,fw=Math.max(0,outerWidth-innerWidth),fh=Math.max(0,outerHeight-innerHeight);
+  let w=Math.max(1920/d,Math.min(1200,W));                              // real pixels, but never too small to read
+  for(const s of [w,1600,1440,1280,1120,960,800])if(s<=w&&s+fw<=W*.93&&s*9/16+fh<=H*.93){w=s;break}
+  w=Math.min(w,W);const h=Math.min(w*9/16,H);
+  const size=()=>resizeTo(Math.round(w+fw),Math.round(h+fh));
+  size();setTimeout(()=>{size();moveTo(Math.round((W-w-fw)/2),Math.round((H-h-fh)/2));setTimeout(()=>location.replace(go),150)},250);
+}
+</script>

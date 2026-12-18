@@ -504,7 +504,8 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
     if item["kind"] == "link":
         rec = {"sha": "", "icons": add_icons(cat, item)}
     else:
-        sha = sha or head_sha(cat["owner"], item["repo"])
+        owner = item.get("owner") or cat["owner"]
+        sha = sha or head_sha(owner, item["repo"])
         if only_if_new and old.get("sha") == sha:
             job.log("   Already the newest version"); return "same"
         d, keep = app_dir(item), item.get("inplace") or item["kind"] in ("html", "run")
@@ -512,8 +513,8 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
             sh(job, ["bash", item["update"]], cwd=d)
             rec = {**old, "sha": sha}
         else:
-            job.log("   Copying from this card" if OFFLINE else f"   Downloading from github.com/{cat['owner']}/{item['repo']}")
-            files = fetch_files(cat["owner"], item, sha)
+            job.log("   Copying from this card" if OFFLINE else f"   Downloading from github.com/{owner}/{item['repo']}")
+            files = fetch_files(owner, item, sha)
             missing = [p for p in item.get("apt", []) if not have_pkg(p)]
             if missing:
                 apt(job, *missing)
@@ -529,7 +530,7 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
                 elif item["kind"] == "script":
                     prepare_answers(job, item, work, ans)
                     sp = work / item["script"]
-                    sh(job, ["bash", sp, *item.get("args", [])], root=item.get("root", False), cwd=sp.parent, env=item.get("env"), done=item.get("done"))
+                    sh(job, ["bash", sp, *[a.replace("{dir}", str(work)) for a in item.get("args", [])]], root=item.get("root", False), cwd=sp.parent, env=item.get("env"), done=item.get("done"))
             finally:
                 if not keep:
                     shutil.rmtree(work, ignore_errors=True)
@@ -727,10 +728,10 @@ def self_update(job=None, timeout=30):
 
 def check_updates(cat):
     fam, st = board()["family"], load_state()
-    todo = {i: cat["by"][i]["repo"] for i in st["apps"] if i in cat["by"] and cat["by"][i]["kind"] != "link"}
+    todo = {i: (cat["by"][i].get("owner") or cat["owner"], cat["by"][i]["repo"]) for i in st["apps"] if i in cat["by"] and cat["by"][i]["kind"] != "link"}
     out = []
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
-        shas = dict(zip(sorted(set(todo.values())), ex.map(lambda r: quiet_sha(cat["owner"], r), sorted(set(todo.values())))))
+        shas = dict(zip(sorted(set(todo.values())), ex.map(lambda r: quiet_sha(*r), sorted(set(todo.values())))))
     for i, r in todo.items():
         if shas[r] and shas[r] != st["apps"][i].get("sha"):
             out.append(i)
@@ -751,17 +752,59 @@ def port_open(port):
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
+def forget_maximized(profile):
+    """Chromium reopens a window the way it was left. Games always start in their own window, so it forgets "maximized"."""
+    f = Path(profile) / "Default/Preferences"
+    if os.path.lexists(Path(profile) / "SingletonLock") or not f.exists():
+        return                                      # it's running, and would write its own copy back
+    try:
+        d = json.loads(f.read_text()); n = 0
+
+        def walk(x):
+            nonlocal n
+            if x.get("maximized") is True and "right" in x: x["maximized"] = False; n += 1
+            for v in x.values():
+                if isinstance(v, dict): walk(v)
+        walk(d.get("browser", {}).get("app_window_placement", {}))
+        if n:
+            t = f.with_name("Preferences.portal"); t.write_text(json.dumps(d)); t.chmod(0o600); t.replace(f)
+    except (OSError, ValueError, AttributeError):
+        pass
+
+
+def game_window(url):
+    """The address of a small page that makes the window 1080p, then goes to the game."""
+    return (BASE / "web/window.html").as_uri() + "?go=" + urllib.parse.quote(url, safe="") if url.startswith("file:") else url
+
+
 def open_url(url, item=None):
     b, args = browser(), []
+    game = bool(item) and item.get("cat") == "games"
     if b:
-        args = [b, f"--app={url}"]
-        if item and item.get("gpu"):                # 3D games get their own browser window with the graphics chip switched on
+        args = [b, f"--app={game_window(url) if game else url}"]
+        if item and item.get("gpu"):                # 3D games get their own browser with the graphics chip switched on
             args += [f"--user-data-dir={CONF / 'games-browser'}", "--ignore-gpu-blocklist", "--enable-gpu-rasterization",
                      "--enable-zero-copy", "--no-first-run", "--no-default-browser-check", "--password-store=basic",
-                     "--autoplay-policy=no-user-gesture-required", "--start-maximized"]
+                     "--autoplay-policy=no-user-gesture-required"]
+        if game:
+            args.append("--window-size=1600,900")       # until the page above has measured the screen
+            forget_maximized(CONF / "games-browser" if item.get("gpu") else Path.home() / ".config/chromium")
     else:
         args = ["xdg-open", url]
     subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def window_shim():
+    """Two LAN games start the browser from their own scripts, maximized. They find this one first, which leaves that out."""
+    d = CONF / "window-shim"; d.mkdir(parents=True, exist_ok=True); b = browser()
+    if b:
+        for n in ("chromium", "chromium-browser"):
+            f = d / n
+            f.write_text(f"""#!/bin/bash
+a=(); for x in "$@"; do case "$x" in --start-maximized|--start-fullscreen|--kiosk) ;; *) a+=("$x");; esac; done
+exec {shlex.quote(b)} --window-size=1600,900 "${{a[@]}}"
+"""); f.chmod(0o755)
+    return str(d)
 
 
 def open_app(iid, wait=True):
@@ -786,6 +829,8 @@ def open_app(iid, wait=True):
         return open_url(f"http://localhost:{it['port']}")
     if it["kind"] != "run":
         return sys.exit(f"Open {it['name']} from its own icon in the menu.")
+    if it["cat"] == "games":
+        os.environ["PATH"] = window_shim() + ":" + os.environ.get("PATH", "/usr/bin:/bin")
     if wait:
         os.chdir(d); cmd = shlex.split(it["cmd"]); os.execvp(cmd[0], cmd)
     subprocess.Popen(shlex.split(it["cmd"]), cwd=d, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
