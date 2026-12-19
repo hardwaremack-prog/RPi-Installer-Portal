@@ -32,5 +32,11 @@ MimeTypes=inode/directory;
 SelectionCount==1
 Exec=python3 "$BIN/tidy-files.py" %f
 ACT
+# real check boxes in the Pi's own file manager (View > Detailed List View)
+if [ "$(dpkg --print-architecture 2>/dev/null)" = arm64 ] && [ -f "$DIR/libtidy-checks.so" ]; then
+  mkdir -p "$HOME/.local/lib/tidy"
+  install -m 644 "$DIR/libtidy-checks.so" "$HOME/.local/lib/tidy/libtidy-checks.so.new" && mv -f "$HOME/.local/lib/tidy/libtidy-checks.so.new" "$HOME/.local/lib/tidy/libtidy-checks.so"
+  install -m 755 "$DIR/tidy-checks" "$BIN/tidy-checks"; python3 "$BIN/tidy-checks" on
+fi
 [ -d "$HOME/Desktop" ] && cp "$APPS/tidy-files.desktop" "$HOME/Desktop/Tidy Files.desktop"
 echo "Tidy Files is installed."

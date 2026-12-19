@@ -84,6 +84,28 @@ class Plan(unittest.TestCase):
         st["apps"]["launch-fixer"]["sha"] = sha
         self.assertEqual(portal.check_updates(portal.catalog())["apps"], [])
 
+    def test_clock_settings_uses_the_name_the_clock_reads(self):
+        import importlib.util, tempfile
+        try: import tkinter
+        except ImportError: self.skipTest("no tkinter here")
+        sp = importlib.util.spec_from_file_location("cs", ROOT / "bundled/clock-settings/clock-settings.py")
+        cs = importlib.util.module_from_spec(sp); sp.loader.exec_module(cs)
+        with tempfile.TemporaryDirectory() as d:
+            cs.CONF = pathlib.Path(d) / "wf-panel-pi.ini"
+            cs.CONF.write_text("[panel]\nposition=top\n\n[clock]\nanalogue=true\nformat=%H:%M:%S\n")
+            cs.repair()                                     # what the first version saved goes where it counts
+            self.assertEqual(cs.read_key(cs.CONF, "clock", "time_format"), "%H:%M:%S")
+            self.assertIsNone(cs.read_key(cs.CONF, "clock", "format"))
+            self.assertEqual(cs.read_key(cs.CONF, "clock", "analogue"), "false")
+            cs.write("%-I:%M %p"); text = cs.CONF.read_text()
+            self.assertEqual((cs.current(), text.count("[clock]"), text.count("[panel]"), "position=top" in text), ("%-I:%M %p", 1, 1, True))
+
+    def test_check_boxes_go_on_and_off_without_touching_other_settings(self):
+        ns = {"__name__": "x"}; exec(compile((ROOT / "bundled/tidy-files/tidy-checks").read_text(), "tidy-checks", "exec"), ns)
+        for ch, before in ((ns["change_env"], "XKB_DEFAULT_LAYOUT=us\nGTK3_MODULES=other\n"), (ns["change_env"], ""), (ns["change_ini"], "[Settings]\ngtk-theme-name=X\n")):
+            on = ch(before, True)
+            self.assertIn("libtidy-checks.so", on); self.assertEqual(ch(on, True), on); self.assertEqual(ch(on, False), before)
+
 
 class Windows(unittest.TestCase):
     def test_the_page_that_sizes_game_windows_exists(self):

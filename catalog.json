@@ -1585,7 +1585,7 @@
    "repo": "RPi-Installer-Portal",
    "path": "bundled/tidy-files",
    "builtin": "bundled/tidy-files",
-   "blurb": "Your files in a detailed list with a check box on every one: tick, then copy, move, rename or trash.",
+   "blurb": "Check boxes on every file: in the Pi's own file manager (detailed list) and in a simple file app of its own.",
    "fit": {
     "4": 2,
     "5": 2
@@ -1594,12 +1594,12 @@
     "workstation"
    ],
    "skip": [
-    "screenshot.png"
+    "screenshot.png", "checks.png", "tidy-checks.c"
    ],
    "apt": [
     "python3-tk"
    ],
-   "script": "install.sh",
+   "reboot": true, "script": "install.sh",
    "desktop": [
     "Tidy Files.desktop"
    ]

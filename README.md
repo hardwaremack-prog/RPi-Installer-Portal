@@ -28,11 +28,15 @@ When it's done, the Desktop has folders with icons in them: **Games**, **Apps**,
 
 Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer**, **Clock Settings**, **Tidy Files** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. Work you saved and settings you changed are kept.
 
-**Clock Settings** sets up the clock on the Pi's top bar: 12 or 24 hours, AM / PM, seconds, a zero in front and the date. Changes show straight away.
+**Clock Settings** sets up the clock on the Pi's top bar: 12 or 24 hours, AM / PM, seconds, a zero in front and the date. Changes show straight away, and the bar's own **Configure Clock Widget** shows the same choice.
 
 ![Clock Settings](bundled/clock-settings/screenshot.png)
 
-**Tidy Files** shows your files in a detailed list with a check box on every one. Tick some, then copy, move, rename or trash them. It never overwrites anything: a second copy gets " (2)" in its name.
+**Check boxes in the Pi's file manager.** Tidy Files puts a check box in front of every file in the Pi's own file manager. Open a folder, choose **View as detailed list**, and tick as many as you like. Then right-click to copy, cut or trash them all. They appear after the first restart. To turn them off: `~/.local/bin/tidy-checks off`, then restart. (Needs the 64-bit Raspberry Pi OS.)
+
+![Check boxes in the file manager](bundled/tidy-files/checks.png)
+
+**Tidy Files** is also an app of its own. It shows your files in a detailed list with a check box on every one. Tick some, then copy, move, rename or trash them. It never overwrites anything: a second copy gets " (2)" in its name.
 
 ![Tidy Files](bundled/tidy-files/screenshot.png)
 

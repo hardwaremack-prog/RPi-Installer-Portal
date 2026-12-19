@@ -14,8 +14,9 @@ from tkinter import messagebox, ttk
 HOME = Path.home()
 CONF = HOME / ".config/wf-panel-pi/wf-panel-pi.ini"
 SYSTEM = Path("/etc/xdg/wf-panel-pi/wf-panel-pi.ini")
-# newer bars read [clock] format, older ones [panel] clock_format: both are written, so either works
-KEYS = (("clock", "format"), ("panel", "clock_format"))
+# the clock reads [clock] time_format; older bars read [panel] clock_format. Both are written, so either works
+KEYS = (("clock", "time_format"), ("panel", "clock_format"))
+OLD = ("clock", "format")                               # written by the first version of this app: nothing reads it
 DEFAULT = "%H:%M"
 BG, PANEL, FG, MUTED, ACCENT = "#1e1f22", "#2b2d31", "#e6e6e6", "#9aa0a6", "#e8743b"
 DATES = [("No date", ""), ("Sat", "%a"), ("Sat 19", "%a %-d"), ("Dec 19", "%b %-d"), ("Sat Dec 19", "%a %b %-d"), ("12/19/2026", "%m/%d/%Y"),
@@ -89,6 +90,10 @@ def set_key(text, section, key, value):
             continue
         out.append(ln)
     if not done:
+        if f"[{section}]" in (x.strip() for x in out):       # (it can be there already, higher up)
+            i = next(n for n, x in enumerate(out) if x.strip() == f"[{section}]")
+            out.insert(i + 1, f"{key}={value}")
+            return "\n".join(out) + "\n"
         if sec != section:
             if out and out[-1].strip():
                 out.append("")
@@ -106,9 +111,19 @@ def write(fmt):
     new = text
     for sec, key in KEYS:
         new = set_key(new, sec, key, fmt)
+    new = set_key(new, *OLD, None)
+    if (read_key(CONF, "clock", "analogue") or "").lower() in ("true", "1"):     # the round clock has no text to change
+        new = set_key(new, "clock", "analogue", "false")
     if new != text:
         with open(CONF, "w") as f:                      # in place: the bar watches this very file
             f.write(new)
+
+
+def repair():
+    """The first version of this app saved the choice under a name the clock doesn't read. Put it where it counts."""
+    v = read_key(CONF, *OLD)
+    if v:
+        write(read_key(CONF, *KEYS[0]) or v)
 
 
 def bar_running():
@@ -134,7 +149,7 @@ class App(tk.Tk):
         st.map("TCombobox", fieldbackground=[("readonly", PANEL)], foreground=[("readonly", FG)], selectforeground=[("readonly", FG)],
                selectbackground=[("readonly", PANEL)])
         self.option_add("*TCombobox*Listbox.background", PANEL); self.option_add("*TCombobox*Listbox.foreground", FG)
-        self.fmt = current(); o = parse(self.fmt)
+        repair(); self.fmt = current(); o = parse(self.fmt)
         self.before = {k: read_key(CONF, *k) for k in KEYS}           # for Undo
         self.own = o is None
         o = o or dict(h24=False, zero=False, sec=False, ampm=True, small=False, date="")
@@ -215,5 +230,7 @@ class App(tk.Tk):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--set":      # from a script:  clock-settings.py --set "%-I:%M %p"
         write(sys.argv[2])
+    elif sys.argv[1:] == ["--repair"]:
+        repair()
     else:
         App().mainloop()

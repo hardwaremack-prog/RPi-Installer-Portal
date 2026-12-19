@@ -6,6 +6,7 @@ python3 -c "import tkinter" 2>/dev/null || sudo apt-get install -y python3-tk
 mkdir -p "$BIN" "$APPS" "$HOME/.local/share/icons"
 install -m 755 "$DIR/clock-settings.py" "$BIN/clock-settings.py"
 install -m 644 "$DIR/clock-settings.png" "$HOME/.local/share/icons/clock-settings.png"
+python3 "$BIN/clock-settings.py" --repair || true        # a choice the first version saved in the wrong place
 cat > "$APPS/clock-settings.desktop" <<DESK
 [Desktop Entry]
 Type=Application
