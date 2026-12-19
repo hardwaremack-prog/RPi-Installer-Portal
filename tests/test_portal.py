@@ -64,6 +64,15 @@ class Plan(unittest.TestCase):
         st["apps"]["launch-fixer"] = {}; self.assertEqual(ids().count("launch-fixer"), 1)
         st["apps"].pop("launch-fixer"); st["profile"] = "server"; self.assertNotIn("launch-fixer", ids())
 
+    def test_update_all_adds_unreal_tournament_unless_it_was_removed(self):
+        st = {"apps": {}, "profile": "workstation", "removed": []}; portal.tm_version = lambda f: ""
+        portal.board = lambda: {"family": "5", "desktop": True, "nvme": False}
+        old = portal.load_state; portal.load_state = lambda: st
+        self.addCleanup(setattr, portal, "load_state", old)
+        ids = lambda: [s["id"] for s in portal.update_job(portal.catalog()).steps]
+        self.assertEqual(ids().count("unreal-tournament"), 1)
+        st["removed"].append("unreal-tournament"); self.assertNotIn("unreal-tournament", ids())
+
 
 class Windows(unittest.TestCase):
     def test_the_page_that_sizes_game_windows_exists(self):

@@ -102,7 +102,7 @@ def load_state():
         s = json.loads(STATE_FILE.read_text())
     except (OSError, ValueError):
         s = {}
-    s.setdefault("apps", {}); s.setdefault("profile", None)
+    s.setdefault("apps", {}); s.setdefault("profile", None); s.setdefault("removed", [])
     return s
 
 
@@ -543,6 +543,7 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
     with LOCK:
         st = load_state()
         st["apps"][iid] = {**rec, "at": int(time.time())}
+        st["removed"] = [x for x in st["removed"] if x != iid]
         save_state(st)
 
 
@@ -561,6 +562,8 @@ def remove_app(job, cat, iid):
         Path(p).unlink(missing_ok=True)
     if item["kind"] != "link":
         d = app_dir(item)
+        if item.get("uninstall") and d.is_dir():                  # a game it downloaded by itself, outside its own folder
+            sh(job, shlex.split(item["uninstall"]), cwd=d)
         for rel, h in rec.get("files", {}).items():               # only what we put there, so saved work stays
             p = d / rel
             if p.is_file() and sha1(p.read_bytes()) == h:
@@ -571,7 +574,10 @@ def remove_app(job, cat, iid):
         if d.exists():
             job.log(f"   Your own files were left in {d}")
     with LOCK:
-        st = load_state(); st["apps"].pop(iid, None); save_state(st)
+        st = load_state(); st["apps"].pop(iid, None)
+        if item.get("auto"):                                      # Update All doesn't bring back what you removed
+            st["removed"] = [*[x for x in st["removed"] if x != iid], iid]
+        save_state(st)
 
 
 # ------------------------------------------------------------------ task manager and overclock
@@ -703,9 +709,9 @@ def update_job(cat):
         it = cat["by"].get(iid)
         if it and it["kind"] != "link":
             job.step(iid, it["name"], lambda j, it=it: install_app(j, catalog(), it, {}, only_if_new=True))
-    b, st = board(), load_state()                   # a few small helpers also go on Pis that were set up before they existed
+    b, st = board(), load_state()                   # items marked "auto" also go on Pis that were set up before they existed
     for it in cat["items"] if b["desktop"] and st["profile"] != "server" else []:
-        if it.get("auto") and it["id"] not in st["apps"] and it["fit"].get(fam):
+        if it.get("auto") and it["id"] not in st["apps"] and it["id"] not in st.get("removed", []) and it["fit"].get(fam):
             job.step(it["id"], f"{it['name']} (new)", lambda j, it=it: install_app(j, cat, it, {}))
     job.step("icons", "Desktop folders and icons", lambda j: portal_icons())
     return job

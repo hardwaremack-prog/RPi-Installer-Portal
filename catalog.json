@@ -178,6 +178,35 @@
    "gpu": true
   },
   {
+   "id": "unreal-tournament",
+   "auto": true,
+   "name": "Unreal Tournament",
+   "cat": "games",
+   "kind": "run",
+   "repo": "RPi-Installer-Portal",
+   "blurb": "The 1999 arena shooter, free with Epic's blessing, in OldUnreal's Pi version. The game downloads the first time you open it.",
+   "fit": {
+    "4": 1,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "big": "about 700 MB the first time you open it, and 2.5 GB of free space",
+   "path": "unreal-tournament",
+   "cmd": "bash play.sh",
+   "uninstall": "bash setup.sh --uninstall --yes",
+   "apt": [
+    "curl",
+    "jq",
+    "p7zip-full",
+    "libsdl2-2.0-0",
+    "libopenal1",
+    "libgl1",
+    "libgl1-mesa-dri"
+   ]
+  },
+  {
    "id": "dead-mall-400",
    "name": "Dead Mall Arena (Pi 400 edition)",
    "cat": "games",

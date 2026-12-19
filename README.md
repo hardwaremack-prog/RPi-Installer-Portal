@@ -16,7 +16,7 @@ Run it as your normal user, without `sudo`. It asks for your password if it need
 
 1. **Your Pi.** It finds which Pi you have and offers the [RPi Task Manager](https://github.com/hardwaremack-prog/Pi-Task-Manager-HotSpot) first, with speed levels for the CPU and graphics.
 2. **Server or workstation.** This ticks a good starting set. You can change any of it.
-3. **Games.** 30 on a Pi 4 or 400, and 29 on a Pi 5 or 500.
+3. **Games.** 31 on a Pi 4 or 400, and 30 on a Pi 5 or 500.
 4. **Apps.** Apps, office, Pi tools, server apps and web links for ESP32 projects.
 5. **Settings.** Raspberry Pi OS update, SSH, VNC, security updates and more.
 
@@ -26,7 +26,7 @@ When it's done, the Desktop has folders with icons in them: **Games**, **Apps**,
 
 ## Update all
 
-Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer** if a desktop Pi doesn't have it yet. Work you saved and settings you changed are kept.
+Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. Work you saved and settings you changed are kept.
 
 New games and apps added to `catalog.json` show up the next time you open the portal from its icon.
 
@@ -65,6 +65,7 @@ python3 portal.py --demo                     # changes nothing
 - Games and apps live in `~/.local/share/rpi-installer/apps`. Some Pi tools use their own installer and folder.
 - **Remove** works for games, web apps and apps that run from their folder. Tools with their own installer are removed with their own uninstaller.
 - Items marked **Needs internet** load part of themselves from the web each time.
+- **Unreal Tournament** downloads the first time you open its icon (about 700 MB, and it needs 2.5 GB free), after you agree to Epic's Terms of Service. It needs the 64-bit Raspberry Pi OS, Bookworm or newer. If the picture is wrong, run `~/.local/bin/ut99 --renderer gles`. `~/.local/bin/ut99 --help` lists the rest. Update all doesn't update the game itself.
 - PodDeck and PiPortal ask for a password because other computers on your network can open them.
 - NetPulse and the Tidy Suite can also be opened from your network when they're set to start with the Pi.
 - The portal page only works on the Pi itself, and only in the window it opened.
