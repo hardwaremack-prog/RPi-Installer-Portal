@@ -202,6 +202,22 @@ def fetch_files(owner, item, sha):
     return out
 
 
+def builtin_files(item):
+    """The files of an app that comes inside the portal itself ("builtin" in catalog.json), or None."""
+    d = HERE / item["builtin"] if item.get("builtin") else None
+    if not d or not d.is_dir():
+        return None
+    return {p.relative_to(d).as_posix(): (p.read_bytes(), p.suffix == ".sh") for p in sorted(d.rglob("*"))
+            if p.is_file() and "__pycache__" not in p.parts
+            and not p.relative_to(d).as_posix().startswith(tuple(item.get("skip", ())) or ("\0",))} or None
+
+
+def builtin_sha(item):
+    """A version for it, made from what's in the files: it changes when they do. "" if it isn't built in."""
+    files = builtin_files(item)
+    return "in-" + sha1(b"".join(k.encode() + b"\0" + v[0] for k, v in files.items())) if files else ""
+
+
 def sha1(b):
     return hashlib.sha1(b).hexdigest()
 
@@ -505,7 +521,8 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
         rec = {"sha": "", "icons": add_icons(cat, item)}
     else:
         owner = item.get("owner") or cat["owner"]
-        sha = sha or head_sha(owner, item["repo"])
+        inside = builtin_sha(item)
+        sha = inside or sha or head_sha(owner, item["repo"])
         if only_if_new and old.get("sha") == sha:
             job.log("   Already the newest version"); return "same"
         d, keep = app_dir(item), item.get("inplace") or item["kind"] in ("html", "run")
@@ -513,8 +530,8 @@ def install_app(job, cat, item, ans, only_if_new=False, sha=None):
             sh(job, ["bash", item["update"]], cwd=d)
             rec = {**old, "sha": sha}
         else:
-            job.log("   Copying from this card" if OFFLINE else f"   Downloading from github.com/{owner}/{item['repo']}")
-            files = fetch_files(owner, item, sha)
+            job.log("   Comes with the portal" if inside else "   Copying from this card" if OFFLINE else f"   Downloading from github.com/{owner}/{item['repo']}")
+            files = builtin_files(item) if inside else fetch_files(owner, item, sha)
             missing = [p for p in item.get("apt", []) if not have_pkg(p)]
             if missing:
                 apt(job, *missing)
@@ -725,7 +742,7 @@ def self_update(job=None, timeout=30):
     meta = json.loads(read(HERE / ".installed") or "{}")
     if meta.get("sha") == sha:
         return False
-    files = fetch_files(catalog()["owner"], {"repo": REPO, "skip": ["screenshots/", "tests/"]}, sha)
+    files = fetch_files(catalog()["owner"], {"repo": REPO, "skip": ["screenshots/", "tests/", "bundled/launch-fixer/screenshots/"]}, sha)
     json.loads(files["catalog.json"][0]); compile(files["portal.py"][0], "portal.py", "exec")    # never swap in a broken copy
     man, _ = lay_down({k: v for k, v in files.items()}, HERE, {})
     for rel in set(meta.get("files", [])) - set(man):
@@ -739,7 +756,9 @@ def self_update(job=None, timeout=30):
 def check_updates(cat):
     fam, st = board()["family"], load_state()
     todo = {i: (cat["by"][i].get("owner") or cat["owner"], cat["by"][i]["repo"]) for i in st["apps"] if i in cat["by"] and cat["by"][i]["kind"] != "link"}
-    out = []
+    inside = {i: builtin_sha(cat["by"][i]) for i in todo}
+    todo = {i: r for i, r in todo.items() if not inside[i]}
+    out = [i for i, v in inside.items() if v and v != st["apps"][i].get("sha")]
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         shas = dict(zip(sorted(set(todo.values())), ex.map(lambda r: quiet_sha(*r), sorted(set(todo.values())))))
     for i, r in todo.items():

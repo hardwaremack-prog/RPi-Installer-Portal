@@ -73,6 +73,17 @@ class Plan(unittest.TestCase):
         self.assertEqual(ids().count("unreal-tournament"), 1)
         st["removed"].append("unreal-tournament"); self.assertNotIn("unreal-tournament", ids())
 
+    def test_launch_fixer_comes_with_the_portal_and_updates_when_its_files_change(self):
+        it = portal.catalog()["by"]["launch-fixer"]
+        files = portal.builtin_files(it); sha = portal.builtin_sha(it)
+        self.assertIn("install.sh", files); self.assertTrue(files["install.sh"][1])
+        compile(files["launch-fixer.py"][0], "launch-fixer.py", "exec")
+        st = {"apps": {"launch-fixer": {"sha": "0" * 40}}, "profile": "workstation"}
+        old = portal.load_state; portal.load_state = lambda: st; self.addCleanup(setattr, portal, "load_state", old)
+        self.assertEqual(portal.check_updates(portal.catalog())["apps"], ["launch-fixer"])
+        st["apps"]["launch-fixer"]["sha"] = sha
+        self.assertEqual(portal.check_updates(portal.catalog())["apps"], [])
+
 
 class Windows(unittest.TestCase):
     def test_the_page_that_sizes_game_windows_exists(self):

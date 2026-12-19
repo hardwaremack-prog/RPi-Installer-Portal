@@ -28,6 +28,8 @@ When it's done, the Desktop has folders with icons in them: **Games**, **Apps**,
 
 Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. Work you saved and settings you changed are kept.
 
+Launch Fixer comes with the portal ([bundled/launch-fixer](bundled/launch-fixer)), so a new version reaches each Pi as soon as the portal updates itself.
+
 New games and apps added to `catalog.json` show up the next time you open the portal from its icon.
 
 ![This Pi](screenshots/my-pi.png)

@@ -1556,7 +1556,8 @@
    "kind": "script",
    "owner": "CharlesPhillips3",
    "repo": "raspberry-pi-launch-fixer",
-   "blurb": "Stops the \"Execute, Open or Cancel\" question on Desktop icons, and makes new icons.",
+   "builtin": "bundled/launch-fixer",
+   "blurb": "Stops the \"Execute, Open or Cancel\" question on Desktop icons and in every Desktop folder, and makes new icons.",
    "fit": {
     "4": 2,
     "5": 2
