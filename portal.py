@@ -703,6 +703,10 @@ def update_job(cat):
         it = cat["by"].get(iid)
         if it and it["kind"] != "link":
             job.step(iid, it["name"], lambda j, it=it: install_app(j, catalog(), it, {}, only_if_new=True))
+    b, st = board(), load_state()                   # a few small helpers also go on Pis that were set up before they existed
+    for it in cat["items"] if b["desktop"] and st["profile"] != "server" else []:
+        if it.get("auto") and it["id"] not in st["apps"] and it["fit"].get(fam):
+            job.step(it["id"], f"{it['name']} (new)", lambda j, it=it: install_app(j, cat, it, {}))
     job.step("icons", "Desktop folders and icons", lambda j: portal_icons())
     return job
 

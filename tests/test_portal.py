@@ -52,6 +52,18 @@ class Plan(unittest.TestCase):
         self.assertNotIn("overdrive", ids)      # Pi 5 family only
         self.assertNotIn("speed", ids)
 
+    def test_update_all_adds_launch_fixer_once_and_only_on_desktops(self):
+        st = {"apps": {"sim-fish": {}}, "profile": "workstation"}; portal.tm_version = lambda f: ""
+        old = portal.load_state; portal.load_state = lambda: st
+        self.addCleanup(setattr, portal, "load_state", old)
+        def ids(desktop=True):
+            portal.board = lambda: {"family": "5", "desktop": desktop, "nvme": False}
+            return [s["id"] for s in portal.update_job(portal.catalog()).steps]
+        self.assertEqual(ids().count("launch-fixer"), 1); self.assertNotIn("stuntcopter", ids())
+        self.assertNotIn("launch-fixer", ids(desktop=False))
+        st["apps"]["launch-fixer"] = {}; self.assertEqual(ids().count("launch-fixer"), 1)
+        st["apps"].pop("launch-fixer"); st["profile"] = "server"; self.assertNotIn("launch-fixer", ids())
+
 
 class Windows(unittest.TestCase):
     def test_the_page_that_sizes_game_windows_exists(self):

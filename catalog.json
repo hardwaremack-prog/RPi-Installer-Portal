@@ -1521,6 +1521,7 @@
   },
   {
    "id": "launch-fixer",
+   "auto": true,
    "name": "Launch Fixer",
    "cat": "tools",
    "kind": "script",
