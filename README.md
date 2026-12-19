@@ -26,7 +26,15 @@ When it's done, the Desktop has folders with icons in them: **Games**, **Apps**,
 
 ## Update all
 
-Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. Work you saved and settings you changed are kept.
+Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer**, **Clock Settings**, **Tidy Files** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. Work you saved and settings you changed are kept.
+
+**Clock Settings** sets up the clock on the Pi's top bar: 12 or 24 hours, AM / PM, seconds, a zero in front and the date. Changes show straight away.
+
+![Clock Settings](bundled/clock-settings/screenshot.png)
+
+**Tidy Files** shows your files in a detailed list with a check box on every one. Tick some, then copy, move, rename or trash them. It never overwrites anything: a second copy gets " (2)" in its name.
+
+![Tidy Files](bundled/tidy-files/screenshot.png)
 
 Launch Fixer comes with the portal ([bundled/launch-fixer](bundled/launch-fixer)), so a new version reaches each Pi as soon as the portal updates itself.
 

@@ -1549,6 +1549,62 @@
    ]
   },
   {
+   "id": "clock-settings",
+   "auto": true,
+   "name": "Clock Settings",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "RPi-Installer-Portal",
+   "path": "bundled/clock-settings",
+   "builtin": "bundled/clock-settings",
+   "blurb": "The clock on the top bar: 12 or 24 hours, AM / PM, seconds and the date, with tick boxes.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "skip": [
+    "screenshot.png"
+   ],
+   "apt": [
+    "python3-tk"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "Clock Settings.desktop"
+   ]
+  },
+  {
+   "id": "tidy-files",
+   "auto": true,
+   "name": "Tidy Files",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "RPi-Installer-Portal",
+   "path": "bundled/tidy-files",
+   "builtin": "bundled/tidy-files",
+   "blurb": "Your files in a detailed list with a check box on every one: tick, then copy, move, rename or trash.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "skip": [
+    "screenshot.png"
+   ],
+   "apt": [
+    "python3-tk"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "Tidy Files.desktop"
+   ]
+  },
+  {
    "id": "launch-fixer",
    "auto": true,
    "name": "Launch Fixer",
