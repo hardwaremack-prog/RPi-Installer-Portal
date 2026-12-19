@@ -774,7 +774,8 @@ def forget_maximized(profile):
 
 def game_window(url):
     """The address of a small page that makes the window 1080p, then goes to the game."""
-    return (BASE / "web/window.html").as_uri() + "?go=" + urllib.parse.quote(url, safe="") if url.startswith("file:") else url
+    page = HERE / "web/window.html"
+    return page.as_uri() + "?go=" + urllib.parse.quote(url, safe="") if url.startswith("file:") and page.is_file() else url
 
 
 def open_url(url, item=None):

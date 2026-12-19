@@ -1,5 +1,5 @@
 """Quick checks that need no Pi and no internet:  python3 -m unittest discover tests"""
-import json, os, pathlib, sys, tempfile, unittest
+import json, os, pathlib, sys, tempfile, unittest, urllib.parse, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import portal
@@ -51,6 +51,14 @@ class Plan(unittest.TestCase):
         self.assertIn("sim-fish", ids)
         self.assertNotIn("overdrive", ids)      # Pi 5 family only
         self.assertNotIn("speed", ids)
+
+
+class Windows(unittest.TestCase):
+    def test_the_page_that_sizes_game_windows_exists(self):
+        u = portal.game_window("file:///x/a%20b.html")
+        page = pathlib.Path(urllib.request.url2pathname(urllib.parse.urlsplit(u).path))
+        self.assertEqual(page.name, "window.html"); self.assertTrue(page.is_file(), page)
+        self.assertEqual(urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)["go"], ["file:///x/a%20b.html"])
 
 
 if __name__ == "__main__":
