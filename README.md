@@ -26,7 +26,7 @@ When it's done, the Desktop has folders with icons in them: **Games**, **Apps**,
 
 ## Update all
 
-Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer**, **Clock Settings**, **Tidy Files** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. Work you saved and settings you changed are kept.
+Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer**, **Clock Settings**, **Tidy Files** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. A desktop Pi 5 or 500 also gets **NVMe Rescue**. Work you saved and settings you changed are kept.
 
 **Clock Settings** sets up the clock on the Pi's top bar: 12 or 24 hours, AM / PM, seconds, a zero in front and the date. Changes show straight away, and the bar's own **Configure Clock Widget** shows the same choice.
 
@@ -39,6 +39,10 @@ Press **Update all** in the portal, or double-click **Update All** on the Deskto
 **Tidy Files** is also an app of its own. It shows your files in a detailed list with a check box on every one. Tick some, then copy, move, rename or trash them. It never overwrites anything: a second copy gets " (2)" in its name.
 
 ![Tidy Files](bundled/tidy-files/screenshot.png)
+
+**[NVMe Rescue](bundled/nvme-rescue)** (Pi 5 and 500) gets files back from an NVMe drive that won't start, is failing or had something deleted. It only reads the drive until you press a repair button.
+
+![NVMe Rescue](bundled/nvme-rescue/screenshot.png)
 
 Launch Fixer comes with the portal ([bundled/launch-fixer](bundled/launch-fixer)), so a new version reaches each Pi as soon as the portal updates itself.
 

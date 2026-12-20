@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NVMe Rescue
+Comment=Get files back from a broken or erased NVMe drive
+Exec=/usr/bin/python3 /opt/nvme-rescue/nvme_rescue.py
+Icon=/opt/nvme-rescue/nvme-rescue.png
+Terminal=false
+Categories=System;Utility;

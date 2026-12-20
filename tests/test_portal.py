@@ -84,6 +84,18 @@ class Plan(unittest.TestCase):
         st["apps"]["launch-fixer"]["sha"] = sha
         self.assertEqual(portal.check_updates(portal.catalog())["apps"], [])
 
+    def test_update_all_adds_nvme_rescue_on_a_pi_5_only(self):
+        st = {"apps": {}, "profile": "workstation", "removed": []}; portal.tm_version = lambda f: ""
+        old = portal.load_state; portal.load_state = lambda: st
+        self.addCleanup(setattr, portal, "load_state", old)
+        def ids(fam):
+            portal.board = lambda: {"family": fam, "desktop": True, "nvme": False}
+            return [s["id"] for s in portal.update_job(portal.catalog()).steps]
+        self.assertEqual(ids("5").count("nvme-rescue"), 1); self.assertNotIn("nvme-rescue", ids("4"))
+        files = portal.builtin_files(portal.catalog()["by"]["nvme-rescue"])
+        self.assertEqual(set(files), {"install.sh", "nvme-rescue.desktop", "nvme-rescue.png", "nvme-rescue-48.png", "nvme_rescue.py", "nvme_rescue_helper.py"})
+        for f in ("nvme_rescue.py", "nvme_rescue_helper.py"): compile(files[f][0], f, "exec")
+
     def test_clock_settings_uses_the_name_the_clock_reads(self):
         import importlib.util, tempfile
         try: import tkinter

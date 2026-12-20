@@ -1570,6 +1570,37 @@
    ]
   },
   {
+   "id": "nvme-rescue",
+   "auto": true,
+   "name": "NVMe Rescue",
+   "cat": "tools",
+   "kind": "script",
+   "repo": "RPi-Installer-Portal",
+   "path": "bundled/nvme-rescue",
+   "builtin": "bundled/nvme-rescue",
+   "blurb": "Get files back from an NVMe drive that won't start, is failing or had something deleted. Checks, copies, searches and repairs.",
+   "fit": {
+    "4": 0,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "skip": [
+    "screenshot.png",
+    "README.md",
+    "make_icon.py",
+    "tests/"
+   ],
+   "apt": [
+    "python3-tk"
+   ],
+   "script": "install.sh",
+   "desktop": [
+    "nvme-rescue.desktop"
+   ]
+  },
+  {
    "id": "clock-settings",
    "auto": true,
    "name": "Clock Settings",

@@ -742,7 +742,7 @@ def self_update(job=None, timeout=30):
     meta = json.loads(read(HERE / ".installed") or "{}")
     if meta.get("sha") == sha:
         return False
-    files = fetch_files(catalog()["owner"], {"repo": REPO, "skip": ["screenshots/", "tests/", "bundled/launch-fixer/screenshots/", "bundled/clock-settings/screenshot.png", "bundled/tidy-files/screenshot.png"]}, sha)
+    files = fetch_files(catalog()["owner"], {"repo": REPO, "skip": ["screenshots/", "tests/", "bundled/launch-fixer/screenshots/", "bundled/clock-settings/screenshot.png", "bundled/tidy-files/screenshot.png", "bundled/nvme-rescue/screenshot.png", "bundled/nvme-rescue/tests/"]}, sha)
     json.loads(files["catalog.json"][0]); compile(files["portal.py"][0], "portal.py", "exec")    # never swap in a broken copy
     man, _ = lay_down({k: v for k, v in files.items()}, HERE, {})
     for rel in set(meta.get("files", [])) - set(man):
