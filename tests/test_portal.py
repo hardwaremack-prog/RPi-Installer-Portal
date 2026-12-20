@@ -100,6 +100,11 @@ class Plan(unittest.TestCase):
             cs.write("%-I:%M %p"); text = cs.CONF.read_text()
             self.assertEqual((cs.current(), text.count("[clock]"), text.count("[panel]"), "position=top" in text), ("%-I:%M %p", 1, 1, True))
 
+    def test_openarena_is_offered(self):
+        i = portal.catalog()["by"]["openarena"]
+        self.assertIn("play.sh", portal.builtin_files(i)); self.assertEqual(i["apt"], ["openarena"])
+        for f in ("icons/openarena.png", "thumbs/openarena.jpg"): self.assertTrue((ROOT / f).is_file(), f)
+
     def test_check_boxes_go_on_and_off_without_touching_other_settings(self):
         ns = {"__name__": "x"}; exec(compile((ROOT / "bundled/tidy-files/tidy-checks").read_text(), "tidy-checks", "exec"), ns)
         for ch, before in ((ns["change_env"], "XKB_DEFAULT_LAYOUT=us\nGTK3_MODULES=other\n"), (ns["change_env"], ""), (ns["change_ini"], "[Settings]\ngtk-theme-name=X\n")):

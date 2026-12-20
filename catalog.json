@@ -177,6 +177,7 @@
    "net": true,
    "gpu": true
   },
+  {"id": "openarena", "name": "OpenArena", "cat": "games", "kind": "run", "repo": "RPi-Installer-Portal", "blurb": "A free, fast arena shooter in the style of Quake III. Play against computer players or over the network. Nothing else needed.", "fit": {"4": 2, "5": 2}, "pick": [], "big": "about 500 MB", "path": "bundled/openarena", "builtin": "bundled/openarena", "cmd": "bash play.sh", "apt": ["openarena"]},
   {
    "id": "unreal-tournament",
    "auto": true,
