@@ -80,6 +80,7 @@ python3 portal.py --demo                     # changes nothing
 - **Remove** works for games, web apps and apps that run from their folder. Tools with their own installer are removed with their own uninstaller.
 - Items marked **Needs internet** load part of themselves from the web each time.
 - **Unreal Tournament** downloads the first time you open its icon (about 700 MB, and it needs 2.5 GB free), after you agree to Epic's Terms of Service. It needs the 64-bit Raspberry Pi OS, Bookworm or newer. If the picture is wrong, run `~/.local/bin/ut99 --renderer gles`. `~/.local/bin/ut99 --help` lists the rest. Update all doesn't update the game itself.
+- **Luanti** needs Raspberry Pi OS Trixie. The first time you open it, it gets the game [Mineclonia](https://content.luanti.org/packages/ryvnf/mineclonia/). Press **New** to make a world, then **Play Game**.
 - PodDeck and PiPortal ask for a password because other computers on your network can open them.
 - NetPulse and the Tidy Suite can also be opened from your network when they're set to start with the Pi.
 - The portal page only works on the Pi itself, and only in the window it opened.

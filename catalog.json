@@ -177,6 +177,7 @@
    "net": true,
    "gpu": true
   },
+  {"id": "luanti", "name": "Luanti (free block game)", "cat": "games", "kind": "run", "repo": "RPi-Installer-Portal", "blurb": "Mine, build and survive in a block world, a lot like Minecraft, with the free game Mineclonia. No account needed.", "fit": {"4": 1, "5": 2}, "pick": [], "big": "about 30 MB more the first time you open it", "path": "bundled/luanti", "builtin": "bundled/luanti", "cmd": "bash play.sh", "uninstall": "bash play.sh --uninstall", "apt": ["luanti", "curl", "unzip"]},
   {"id": "openarena", "name": "OpenArena", "cat": "games", "kind": "run", "repo": "RPi-Installer-Portal", "blurb": "A free, fast arena shooter in the style of Quake III. Play against computer players or over the network. Nothing else needed.", "fit": {"4": 2, "5": 2}, "pick": [], "big": "about 500 MB", "path": "bundled/openarena", "builtin": "bundled/openarena", "cmd": "bash play.sh", "apt": ["openarena"]},
   {
    "id": "unreal-tournament",
