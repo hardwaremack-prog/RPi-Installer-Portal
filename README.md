@@ -32,7 +32,7 @@ Press **Update all** in the portal, or double-click **Update All** on the Deskto
 
 ![Clock Settings](bundled/clock-settings/screenshot.png)
 
-**Check boxes in the Pi's file manager.** Tidy Files puts a check box in front of every file in the Pi's own file manager. Open a folder, choose **View as detailed list**, and tick as many as you like. Then right-click to copy, cut or trash them all. They appear after the first restart. To turn them off: `~/.local/bin/tidy-checks off`, then restart. (Needs the 64-bit Raspberry Pi OS.)
+**Check boxes in the Pi's file manager.** Tidy Files puts a check box in front of every file in the Pi's own file manager. Open a folder, choose **View as detailed list**, and tick as many as you like. Then right-click to copy, cut or trash them all. You can also press on a file and drag down or up to select a run of them; from a box it ticks (or clears) every file you pass. To move files with the mouse, select them first, then drag them. They appear after the first restart. To turn them off: `~/.local/bin/tidy-checks off`, then restart. (Needs the 64-bit Raspberry Pi OS.)
 
 ![Check boxes in the file manager](bundled/tidy-files/checks.png)
 
