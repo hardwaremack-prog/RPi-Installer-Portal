@@ -5,6 +5,7 @@ A point-and-click NVMe drive recovery app for the Raspberry Pi 5 (also fine on a
 | Page | What it does |
 |---|---|
 | Check the drive | Reads health numbers; spots cable, power, Gen 3 and sleep-mode trouble |
+| HAT test | Drive not showing up? Finds whether it's a setting, the ribbon cable, the HAT or the drive, with swap tests |
 | Won't start up | Checks the start-up files, fixes ones pointing at the wrong drive, sets SD/NVMe order |
 | Copy files off | Opens the drive read-only, with checkboxes for folders and files |
 | Find deleted files | Searches for deleted photos, videos, music, documents and zips (PhotoRec) |

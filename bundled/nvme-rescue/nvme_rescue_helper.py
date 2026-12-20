@@ -15,6 +15,11 @@ STATE = "/var/lib/nvme-rescue"
 RUN = "/run/nvme-rescue"
 SHOW_LOOPS = os.environ.get("NVME_RESCUE_TEST_LOOP") == "1"
 WRITERS = {"repair", "undo_repair", "fix_boot_ids", "apply_fix", "set_boot_order"}
+PCI = "/sys/bus/pci/devices"
+MODEL = "/proc/device-tree/model"
+if SHOW_LOOPS:                                   # tests only; sudo and pkexec drop these
+    PCI = os.environ.get("NVME_RESCUE_TEST_PCI", PCI)
+    MODEL = os.environ.get("NVME_RESCUE_TEST_MODEL", MODEL)
 
 os.environ["PATH"] = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 os.environ["LC_ALL"] = "C.UTF-8"
@@ -178,7 +183,7 @@ def scan(job=None, **_):
             "serial": (d.get("serial") or "").strip(),
             "nvme": d["name"].startswith("nvme"),
             "image": images.get(d["path"], {}).get("back-file", "") if loop and d.get("ro") else "",
-            "readonly": bool(d.get("ro")),
+            "readonly": bool(d.get("ro")), "usb": d.get("tran") == "usb",
             "system": any(set(mounts_of(n)) & SYSTEM_MOUNTS for n in walk(d)),
             "parts": parts,
         })
@@ -813,7 +818,7 @@ ERR_RX = re.compile(r"(nvme.*(timeout|reset|abort|error|failed|not ready|down|re
 
 def checkup(job=None, device="", **_):
     out, facts = [], {}
-    model = read("/proc/device-tree/model").strip("\0\n ")
+    model = read(MODEL).strip("\0\n ")
     facts_pi = model or "Not a Raspberry Pi"
     cfgp = boot_file("config.txt")
     cfg = config_lines(read(cfgp)) if cfgp else []
@@ -839,7 +844,8 @@ def checkup(job=None, device="", **_):
             out.append(finding("bad", "No NVMe drive found",
                                "Turn the Pi off and unplug it. Reseat the flat PCIe ribbon at both ends, push the drive fully "
                                "into its slot and screw it down. Use the 27 W power supply. Also check the label: an M.2 SATA "
-                               "drive looks the same but never works in a Pi 5 NVMe slot."))
+                               "drive looks the same but never works in a Pi 5 NVMe slot. The HAT test can find which part it is.",
+                               "goto:hat"))
             if "Pi 5" in model and cfgp and not on:
                 out.append(finding("warn", "The NVMe connector isn't switched on in settings",
                                    "Some boards need this setting before the Pi looks for a drive.", "enable_pcie"))
@@ -895,6 +901,11 @@ def apply_fix(job=None, fix="", **_):
             new = old.rstrip("\n") + "\n\n# Added by NVMe Rescue\n[all]\ndtparam=pciex1\n"
         else:
             new = re.sub(r"(?m)^(\s*dtparam\s*=\s*pciex1_gen\s*=\s*3.*)$", r"# \1   # turned off by NVMe Rescue", old)
+    elif fix == "update_firmware":
+        r = run(["rpi-eeprom-update", "-a"], 300)
+        if r.returncode:
+            raise Problem("The firmware couldn't be updated: " + (r.stderr or r.stdout).strip()[-300:])
+        return {"backup": "", "reboot": True}
     elif fix == "power_saving_off":
         p = boot_file("cmdline.txt")
         if not p:
@@ -909,6 +920,159 @@ def apply_fix(job=None, fix="", **_):
     if new == old:
         raise Problem("That setting was already changed. Restart the Pi if you haven't yet.")
     return {"backup": backup_then_write(p, new), "reboot": True}
+
+
+# ---------------------------------------------------------------- HAT test
+
+VENDORS = {"144d": "Samsung", "15b7": "SanDisk / WD", "1e0f": "KIOXIA", "1987": "Phison", "126f": "Silicon Motion",
+           "1c5c": "SK hynix", "1b21": "ASMedia switch", "1e60": "Hailo AI", "2646": "Kingston", "1cc1": "ADATA",
+           "1bb1": "Seagate", "1e4b": "MAXIO", "c0a9": "Crucial", "1344": "Micron", "8086": "Intel", "1d97": "Lexar",
+           "1e49": "YMTC", "1179": "Toshiba", "10ec": "Realtek"}
+
+
+def pci_devices():
+    out = []
+    for p in sorted(glob.glob(os.path.join(PCI, "*:*:*"))):
+        bits = os.path.basename(p).split(":")
+        g = lambda f: read(os.path.join(p, f)).strip()
+        cls = g("class")
+        out.append({"domain": bits[0], "bus": bits[1], "cls": cls[2:6] if cls.startswith("0x") else "",
+                    "vendor": g("vendor")[2:].lower(), "speed": g("current_link_speed")})
+    return out
+
+
+def kernel_log():
+    return run(["dmesg"]).stdout.splitlines()
+
+
+def hat_test(job=None, **_):
+    """Works out how far the Pi gets on its PCIe connector: nothing, the HAT's chip, or the drive."""
+    model = read(MODEL).strip("\0\n ")
+    steps, auto = [], {"usb": any(d["usb"] and not d["system"] for d in scan()["disks"])}
+    if "Raspberry Pi 500" in model and "Plus" not in model and "+" not in model:
+        auto["state"] = "no_connector"
+    elif not re.search(r"Raspberry Pi (5|500)|Compute Module 5", model):
+        auto["state"] = "not_pi5"
+    if auto.get("state"):
+        return {"auto": auto, "steps": [finding("warn", "This Pi has no NVMe connector", (model or "This computer") +
+                " can't take an NVMe HAT. Put the drive in a USB NVMe enclosure and pick it at the top instead.")]}
+    steps.append(finding("good", model, "This Pi has a PCIe connector for NVMe HATs."))
+    devs = pci_devices()
+    inner = {d["domain"] for d in devs if d["vendor"] == "1de4"}          # the Pi's own RP1 chip
+    ext = [d for d in devs if d["domain"] not in inner]
+    below = [d for d in ext if d["bus"] != "00"]
+    drives = [d for d in below if d["cls"] == "0108"]
+    chips = [d for d in below if d["cls"] != "0108"]
+    state = "drive" if drives else "chip" if chips else "nothing" if ext else "off"
+    cfgp = boot_file("config.txt")
+    cfg = config_lines(read(cfgp)) if cfgp else []
+    on = any(re.match(r"dtparam=(pciex1(=on)?|nvme)$", l) for l in cfg)
+    gen3 = any(re.match(r"dtparam=pciex1_gen=3$", l) for l in cfg)
+    auto.update(state=state, connector_on=on or state != "off", gen3=gen3)
+    if state == "off" and not on:
+        steps.append(finding("warn", "The NVMe connector isn't switched on",
+                             "Official HAT+ boards switch it on by themselves. Most others need this setting.", "enable_pcie"))
+    else:
+        steps.append(finding("good", "The NVMe connector is switched on", "The setting is there, or the HAT switched it on."))
+    if gen3:
+        steps.append(finding("warn", "The connection is forced to Gen 3", "It's the most common reason a link never comes up.", "gen2"))
+    fw = run(["rpi-eeprom-update"], 60)
+    if fw.returncode != 127:
+        old = "UPDATE AVAILABLE" in fw.stdout.upper()
+        auto["firmware_old"] = old
+        cur = re.search(r"CURRENT:\s*([^(\n]+)", fw.stdout)
+        steps.append(finding("warn" if old else "good", "Newer firmware is available" if old else "The firmware is up to date",
+                             (f"This Pi has the version from {cur.group(1).strip()}. " if cur else "") +
+                             ("Older firmware handles NVMe drives poorly." if old else ""), "update_firmware" if old else None))
+    t = re.search(r"0x([0-9a-f]+)", run(["vcgencmd", "get_throttled"]).stdout)
+    if t:
+        auto["low_power"] = bool(int(t.group(1), 16) & 0x10001)
+        steps.append(finding("bad", "The Pi isn't getting enough power", "An NVMe drive needs the official 27 W supply.")
+                     if auto["low_power"] else finding("good", "Power is fine", "The Pi hasn't run short on power since it started."))
+    name = lambda d: VENDORS.get(d["vendor"], "unknown maker")
+    if state == "drive":
+        d = drives[0]
+        sp = {"2.5": "Gen 1", "5.0": "Gen 2", "8.0": "Gen 3"}.get(d["speed"].split(" ")[0], "")
+        steps.append(finding("good", f"Found an NVMe drive ({name(d)})", "The HAT, cable and drive are all connected" +
+                             (f", at {sp} speed." if sp else ".")))
+    elif state == "chip":
+        what = ", ".join(sorted({name(d) for d in chips}))
+        steps.append(finding("warn", f"Found a chip on the HAT ({what}), but no drive",
+                             "The ribbon cable and the board work. The drive isn't answering."))
+    else:
+        steps.append(finding("bad", "Nothing answered on the connector", "The Pi couldn't reach the HAT at all."))
+    log = [l for l in kernel_log() if re.search(r"brcm-pcie|pcie", l, re.I) and re.search(r"link", l, re.I)]
+    if log:
+        last = re.sub(r"^\[[^\]]*\]\s*", "", log[-1])
+        up = "link up" in last.lower()
+        steps.append(finding("good" if up else "bad", "What the Pi logged when it started",
+                             last[:200] + ("" if up else "\n\"Link down\" means it got no answer, usually because of the ribbon cable.")))
+    if auto["usb"]:
+        steps.append(finding("good", "A USB drive is plugged in", "If that's the NVMe drive in an enclosure, NVMe Rescue can read it: "
+                             "pick it in the Drive list at the top."))
+    return {"auto": auto, "steps": steps}
+
+
+def hat_verdict(job=None, auto=None, answers=None, **_):
+    """The part most likely at fault, from the test and the swap answers."""
+    a, q = auto or {}, answers or {}
+    st = a.get("state")
+    v = lambda level, title, detail, fix=None: {"level": level, "title": title, "detail": detail, "fix": fix}
+    if st in ("not_pi5", "no_connector"):
+        return v("warn", "Use a USB enclosure", "This Pi has no NVMe connector. In a USB NVMe enclosure the drive shows up "
+                 "like any USB drive.")
+    if q.get("enclosure") == "dead":
+        return v("bad", "Most likely: the drive has failed", "It doesn't show up in a USB enclosure either, so the HAT and "
+                 "cable aren't the problem. Only a paid data recovery service can get files off it now.")
+    if st == "drive":
+        return v("good", "The hardware is fine", "The Pi can see the drive. If it still isn't in the Drive list, it's a "
+                 "software problem, and Check the drive can fix the usual ones.", "goto:check")
+    if a.get("low_power"):
+        return v("bad", "Fix the power first", "The Pi has run short on power, which stops NVMe drives from starting. "
+                 "Use the official 27 W supply, restart and run the test again.")
+    if st == "chip":
+        if q.get("enclosure") == "works":
+            return v("warn", "Most likely: how the drive sits in the slot", "The board, cable and drive all work on their own. "
+                     "Take the drive out, push it fully in and screw it down. Try the other slot if there is one. Some drives "
+                     "just don't get on with the Pi: a Samsung is a safe bet.")
+        return v("warn", "Most likely: the drive", "The ribbon cable and the HAT's chip answer, but no drive does. Reseat the "
+                 "drive, then test it in a USB enclosure to be sure.")
+    if st == "off" and not a.get("connector_on"):
+        return v("warn", "First: switch the connector on", "The Pi isn't looking for a HAT yet. Switch it on, restart and run "
+                 "the test again.", "enable_pcie")
+    if a.get("gen3"):
+        return v("warn", "First: go back to normal speed", "Gen 3 is the most common reason the link never comes up. Change it, "
+                 "restart and run the test again.", "gen2")
+    if a.get("firmware_old"):
+        return v("warn", "First: update the Pi's firmware", "Older firmware handles NVMe drives poorly. Update, restart and "
+                 "run the test again.", "update_firmware")
+    if q.get("cable") == "same":
+        if q.get("led") == "off":
+            return v("bad", "Most likely: the HAT", "Its light stays off even with a new cable, so it isn't getting power. "
+                     "If it takes power through pogo pins or the GPIO pins, check those are touching. Otherwise the HAT has failed.")
+        if q.get("enclosure") == "works":
+            return v("bad", "Most likely: the HAT", "The drive works and a new cable didn't help. Try the HAT on another Pi 5 "
+                     "to be sure. If it works there, the Pi's own connector is the problem.")
+        return v("bad", "The HAT or the drive", "A new cable didn't help. Test the drive in a USB enclosure: if it shows up "
+                 "there, the HAT is the problem.")
+    if q.get("cable") == "fixed":
+        return v("good", "It was the ribbon cable", "Keep the new one in. Run the test again to confirm.")
+    return v("bad", "Most likely: the ribbon cable", "The Pi got no answer from the connector at all, and a creased or loose "
+             "ribbon cable is the usual cause. Turn the Pi off, reseat the cable at both ends, the right way round with the "
+             "latches fully closed. If that doesn't do it, try a new cable (a few dollars).")
+
+
+def rescan(job=None, **_):
+    """Asks the Pi to look for new PCIe devices without restarting."""
+    before = len([d for d in scan()["disks"] if d["nvme"]])
+    try:
+        with open("/sys/bus/pci/rescan", "w") as f:
+            f.write("1")
+    except OSError as e:
+        raise Problem(f"The Pi couldn't look again ({e.strerror}). Restart it instead.")
+    time.sleep(3)
+    run(["udevadm", "settle"], 15)
+    return {"before": before, "found": len([d for d in scan()["disks"] if d["nvme"]])}
 
 
 # -------------------------------------------------------------- start-up
@@ -1064,7 +1228,7 @@ def fix_boot_ids(job=None, device="", **_):
 
 # -------------------------------------------------------------------- main
 
-COMMANDS = {f.__name__: f for f in (scan, checkup, apply_fix, open_volume, list_dir, copy_files, make_image,
+COMMANDS = {f.__name__: f for f in (scan, checkup, hat_test, hat_verdict, rescan, apply_fix, open_volume, list_dir, copy_files, make_image,
                                     attach_image, detach_image, undelete, check_fs, repair, undo_repair,
                                     boot_check, fix_boot_ids, set_boot_order)}
 HEAVY = {"copy_files", "make_image", "undelete", "check_fs", "repair", "undo_repair", "fix_boot_ids", "boot_check"}

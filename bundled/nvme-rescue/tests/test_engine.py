@@ -160,5 +160,53 @@ class Rescue(unittest.TestCase):
         s.assertEqual(H.read_smart(j(media_errors=12))[0][0]["fix"], "goto:copy")
         s.assertEqual(H.read_smart(j(temperature=78))[0][0]["level"], "warn")
 
+class HatTest(unittest.TestCase):
+    def setUp(s):
+        s.t = tempfile.mkdtemp(); H.PCI = s.t + "/pci"; H.MODEL = s.t + "/model"; os.mkdir(H.PCI)
+        open(H.MODEL, "w").write("Raspberry Pi 5 Model B Rev 1.0\0")
+        H.BOOT_DIRS = [s.t]; open(s.t + "/config.txt", "w").write("[all]\n")
+        H.kernel_log = lambda: []
+        s.dev("0001:00:00.0", "0x060400", "0x14e4"); s.dev("0001:01:00.0", "0x020000", "0x1de4")   # the Pi's own RP1
+
+    def tearDown(s):
+        shutil.rmtree(s.t)
+
+    def dev(s, addr, cls, ven, speed=""):
+        d = os.path.join(H.PCI, addr); os.mkdir(d)
+        for k, v in (("class", cls), ("vendor", ven), ("current_link_speed", speed)): open(f"{d}/{k}", "w").write(v + "\n")
+
+    def state(s):
+        r = H.hat_test(); return r["auto"]["state"], r
+
+    def test_states(s):
+        s.assertEqual(s.state()[0], "off")
+        s.assertEqual(H.hat_verdict(auto=s.state()[1]["auto"])["fix"], "enable_pcie")
+        s.dev("0000:00:00.0", "0x060400", "0x14e4"); s.assertEqual(s.state()[0], "nothing")
+        s.dev("0000:01:00.0", "0x060400", "0x1b21"); st, r = s.state(); s.assertEqual(st, "chip")
+        s.assertIn("ASMedia", " ".join(f["title"] for f in r["steps"]))
+        s.dev("0000:02:00.0", "0x010802", "0x144d", "5.0 GT/s PCIe"); st, r = s.state(); s.assertEqual(st, "drive")
+        s.assertIn("Samsung", " ".join(f["title"] for f in r["steps"]))
+
+    def test_verdicts(s):
+        V = lambda st, q={}, **a: H.hat_verdict(auto={"state": st, "connector_on": True, **a}, answers=q)["title"]
+        s.assertIn("ribbon cable", V("nothing"))
+        s.assertIn("normal speed", V("nothing", gen3=True))
+        s.assertIn("firmware", V("nothing", firmware_old=True))
+        s.assertIn("power", V("nothing", low_power=True))
+        s.assertIn("HAT", V("nothing", {"cable": "same", "enclosure": "works"}))
+        s.assertIn("HAT", V("nothing", {"cable": "same", "led": "off"}))
+        s.assertIn("failed", V("nothing", {"enclosure": "dead"}))
+        s.assertIn("drive", V("chip"))
+        s.assertIn("slot", V("chip", {"enclosure": "works"}))
+        s.assertEqual(V("drive"), "The hardware is fine")
+
+    def test_pi_500_has_no_connector(s):
+        open(H.MODEL, "w").write("Raspberry Pi 500 Rev 1.0\0"); s.assertEqual(s.state()[0], "no_connector")
+
+    def test_link_down_is_reported(s):
+        H.kernel_log = lambda: ["[    1.2] brcm-pcie 1000110000.pcie: link down"]
+        s.assertEqual(s.state()[1]["steps"][-1]["level"], "bad")
+
+
 if __name__ == "__main__":
     unittest.main(warnings="ignore")

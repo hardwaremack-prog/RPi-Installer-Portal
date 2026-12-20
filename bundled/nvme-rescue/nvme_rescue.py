@@ -59,7 +59,7 @@ class Engine:
 
 
 class App(tk.Tk):
-    PAGES = [("home", "Start here"), ("check", "Check the drive"), ("boot", "Won't start up"), ("files", "Copy files off"),
+    PAGES = [("home", "Start here"), ("check", "Check the drive"), ("hat", "HAT test"), ("boot", "Won't start up"), ("files", "Copy files off"),
              ("deleted", "Find deleted files"), ("copy", "Make a rescue copy"), ("repair", "Repair")]
 
     def __init__(self):
@@ -70,6 +70,7 @@ class App(tk.Tk):
         self.minsize(860, 500)
         self.configure(bg=PAGE)
         self.box = None
+        self.hat_q, self.hat_auto = {}, None
         self.engine, self.data, self.disk, self.job = Engine(), {"disks": [], "places": []}, None, None
         self.ready = False
         self._style()
@@ -101,6 +102,8 @@ class App(tk.Tk):
         s.map("TCombobox", fieldbackground=[("readonly", CARD)], selectbackground=[("readonly", CARD)], selectforeground=[("readonly", INK)])
         s.configure("TCheckbutton", background=CARD, padding=4, indicatorsize=18)
         s.map("TCheckbutton", background=[("active", CARD)])
+        s.configure("TRadiobutton", background=CARD, padding=4, indicatorsize=16)
+        s.map("TRadiobutton", background=[("active", CARD)])
         self.option_add("*TCombobox*Listbox.font", self.f["body"])
 
     def _layout(self):
@@ -373,7 +376,7 @@ class App(tk.Tk):
         self.title_block("What's going on with the drive?", "Pick the one that sounds right. Nothing on the drive changes until you press a repair button.")
         grid = tk.Frame(self.body, bg=PAGE)
         grid.pack(fill="x", padx=16)
-        items = [("check", "The Pi doesn't see it", "Find out if it's the cable, the power, a setting or the drive itself."),
+        items = [("hat", "The Pi doesn't see it", "Find out if it's the cable, the HAT, a setting or the drive itself."),
                  ("boot", "The Pi won't start from it", "Check the start-up files and the order the Pi looks at drives."),
                  ("files", "I need my files off it", "Open the drive and copy folders to a USB stick or this Pi."),
                  ("deleted", "I deleted something", "Search the empty space for photos, videos and documents."),
@@ -413,7 +416,8 @@ class App(tk.Tk):
 
     def fix_button(self, r, fix):
         names = {"enable_pcie": "Turn on the NVMe connector", "gen2": "Go back to normal speed", "power_saving_off": "Turn off drive sleep mode",
-                 "boot_ids": "Point them at this drive", "order:nvme": "Try NVMe first, then SD"}
+                 "boot_ids": "Point them at this drive", "order:nvme": "Try NVMe first, then SD",
+                 "update_firmware": "Update the firmware"}
         if fix.startswith("goto:"):
             k = fix[5:]
             return self.button(r, dict(self.PAGES)[k], lambda: self.show(k), go=True)
@@ -428,7 +432,7 @@ class App(tk.Tk):
             elif messagebox.askyesno("Change a Pi setting?", f"{names[fix]}?\n\nThis changes the system you're running right now. "
                                      "A backup of the settings file is kept. The Pi needs a restart afterwards."):
                 self.ask("apply_fix", {"fix": fix}, lambda r: messagebox.showinfo(
-                    "Done", f"Restart the Pi to use the new setting.\n\nThe old settings are saved in:\n{r['backup']}"))
+                    "Done", "Restart the Pi to use the new setting." + (f"\n\nThe old settings are saved in:\n{r['backup']}" if r["backup"] else "")))
         self.button(r, names[fix], go, go=True, job=True)
 
     # check
@@ -474,6 +478,67 @@ class App(tk.Tk):
         t.insert("end", text)
         t.configure(state="disabled")
         return t
+
+    # HAT test
+    QUESTIONS = [("enclosure", "Does the drive show up in a USB NVMe enclosure on any computer?",
+                  [("works", "Yes"), ("dead", "No"), ("", "Haven't tried")]),
+                 ("cable", "Did a new ribbon cable help?", [("fixed", "Yes, it works now"), ("same", "No change"), ("", "Haven't tried")]),
+                 ("led", "Is the light on the HAT on?", [("on", "Yes"), ("off", "No"), ("none", "It has no light"), ("", "Haven't looked")])]
+
+    def page_hat(self):
+        self.title_block("HAT test", "Finds which part is stopping the drive from showing up: a setting, the ribbon cable, the HAT or the drive itself.")
+        r = tk.Frame(self.body, bg=PAGE)
+        r.pack(fill="x", padx=22, pady=(0, 12))
+        self.button(r, "Run the test", self.do_hat, go=True)
+        self.button(r, "Look again for the drive", self.look_again)
+        self.verdict = tk.Frame(self.body, bg=PAGE)
+        self.verdict.pack(fill="x", padx=22)
+        c = self.card()
+        self.text(c, "Swap tests", "h2")
+        self.text(c, "Turn the Pi off before you unplug anything. Answer what you've tried and the answer above updates.", fg=MUTE)
+        for key, q, opts in self.QUESTIONS:
+            self.text(c, q, "bold", pady=(12, 2))
+            row = tk.Frame(c, bg=CARD)
+            row.pack(fill="x")
+            var = tk.StringVar(value=self.hat_q.get(key, ""))
+            for val, label in opts:
+                ttk.Radiobutton(row, text=label, value=val, variable=var,
+                                command=lambda k=key, v=var: (self.hat_q.__setitem__(k, v.get()), self.hat_verdict())).pack(side="left", padx=(0, 14))
+        f = tk.Frame(self.body, bg=PAGE)
+        f.pack(fill="x", padx=22, pady=(6, 8))
+        self.text(f, "What the test found", "h2", pad=50)
+        self.box = tk.Frame(self.body, bg=PAGE)
+        self.box.pack(fill="x", padx=22)
+        if self.ready:
+            self.do_hat()
+
+    def do_hat(self):
+        box = self.box
+        for w in box.winfo_children():
+            w.destroy()
+        self.text(box, "Testing…", fg=MUTE, pad=50)
+        def done(r):
+            self.hat_auto = r["auto"]
+            if box.winfo_exists():
+                self.findings(box, r["steps"])
+                self.hat_verdict()
+        self.ask("hat_test", {}, done)
+
+    def hat_verdict(self):
+        box = self.verdict
+        def done(v):
+            if box.winfo_exists():
+                self.findings(box, [v])
+        if self.hat_auto:
+            self.ask("hat_verdict", {"auto": self.hat_auto, "answers": self.hat_q}, done)
+
+    def look_again(self):
+        def done(r):
+            msg = "Found it. It's in the Drive list at the top." if r["found"] > r["before"] else \
+                  "Still nothing. A drive that wasn't there when the Pi started usually needs a restart, or the fix the test suggests."
+            messagebox.showinfo("Look again", msg)
+            self.refresh(lambda: self.page == "hat" and self.do_hat())
+        self.ask("rescan", {}, done)
 
     # boot
     def page_boot(self):

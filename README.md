@@ -40,7 +40,7 @@ Press **Update all** in the portal, or double-click **Update All** on the Deskto
 
 ![Tidy Files](bundled/tidy-files/screenshot.png)
 
-**[NVMe Rescue](bundled/nvme-rescue)** (Pi 5 and 500) gets files back from an NVMe drive that won't start, is failing or had something deleted. It only reads the drive until you press a repair button.
+**[NVMe Rescue](bundled/nvme-rescue)** (Pi 5 and 500) gets files back from an NVMe drive that won't start, is failing or had something deleted. Its **HAT test** finds why a drive isn't showing up: a setting, the ribbon cable, the HAT or the drive. It only reads the drive until you press a repair button.
 
 ![NVMe Rescue](bundled/nvme-rescue/screenshot.png)
 
