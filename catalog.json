@@ -60,6 +60,25 @@
    "entry": "index.html"
   },
   {
+   "id": "neon-runner",
+   "name": "Neon Runner",
+   "cat": "games",
+   "kind": "html",
+   "repo": "my-apps-pi500",
+   "blurb": "Drive through cyberspace from the driver's seat: dodge the junk, take the right turns and reach the gas station 2,500 m away before the fuel runs out.",
+   "fit": {
+    "4": 2,
+    "5": 2
+   },
+   "pick": [
+    "workstation"
+   ],
+   "files": [
+    "games/neon-runner/neon-runner.html"
+   ],
+   "entry": "games/neon-runner/neon-runner.html"
+  },
+  {
    "id": "stuntcopter",
    "name": "StuntCopter",
    "cat": "games",
