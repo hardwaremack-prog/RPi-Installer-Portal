@@ -1555,6 +1555,10 @@
    "kind": "script",
    "owner": "CharlesPhillips3",
    "repo": "pisnip",
+   "builtin": "bundled/pisnip",
+   "skip": [
+    "get.sh"
+   ],
    "blurb": "A Snipping Tool for the Pi: snip, mark up, read text and record the screen. Print Screen starts a snip.",
    "fit": {
     "4": 2,
