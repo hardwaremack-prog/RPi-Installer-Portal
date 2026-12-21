@@ -1600,6 +1600,7 @@
     "nvme-rescue.desktop"
    ]
   },
+  {"id": "nvme-validator", "auto": true, "name": "NVMe Real World Validator", "cat": "tools", "kind": "script", "repo": "NVMe-Real-World-Validator", "blurb": "Real-world NVMe test: every bit checked, fake drives caught, the SLC cache cliff, heat throttling, health and a drive catalog.", "fit": {"4": 2, "5": 2}, "pick": ["workstation"], "skip": ["screenshots/", "sample_report.html"], "apt": ["python3-tk", "python3-pil", "python3-pil.imagetk", "smartmontools", "nvme-cli"], "script": "install_pi.sh", "desktop": ["nvme-validator.desktop"]},
   {
    "id": "clock-settings",
    "auto": true,

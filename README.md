@@ -26,7 +26,7 @@ When it's done, the Desktop has folders with icons in them: **Games**, **Apps**,
 
 ## Update all
 
-Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer**, **Clock Settings**, **Tidy Files** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. A desktop Pi 5 or 500 also gets **NVMe Rescue**. Work you saved and settings you changed are kept.
+Press **Update all** in the portal, or double-click **Update All** on the Desktop. It updates Raspberry Pi OS, the Task Manager, every game and app you installed, and the portal itself. It also adds **Launch Fixer**, **Clock Settings**, **Tidy Files** and **Unreal Tournament** if a desktop Pi doesn't have them yet, unless you removed them. A desktop Pi 5 or 500 also gets **NVMe Rescue**, and every desktop Pi gets the **NVMe Real World Validator**. Work you saved and settings you changed are kept.
 
 **Clock Settings** sets up the clock on the Pi's top bar: 12 or 24 hours, AM / PM, seconds, a zero in front and the date. Changes show straight away, and the bar's own **Configure Clock Widget** shows the same choice.
 
@@ -43,6 +43,8 @@ Press **Update all** in the portal, or double-click **Update All** on the Deskto
 **[NVMe Rescue](bundled/nvme-rescue)** (Pi 5 and 500) gets files back from an NVMe drive that won't start, is failing or had something deleted. Its **HAT test** finds why a drive isn't showing up: a setting, the ribbon cable, the HAT or the drive. It only reads the drive until you press a repair button.
 
 ![NVMe Rescue](bundled/nvme-rescue/screenshot.png)
+
+**[NVMe Real World Validator](https://github.com/hardwaremack-prog/NVMe-Real-World-Validator)** tests an NVMe drive the way you really use it: every bit checked, fake drives caught, the SLC cache cliff, heat throttling, small-file speed and SMART health, saved to a drive catalog. It works on a Pi 5 or 500 with an NVMe HAT, or on any Pi with a USB enclosure.
 
 Launch Fixer comes with the portal ([bundled/launch-fixer](bundled/launch-fixer)), so a new version reaches each Pi as soon as the portal updates itself.
 
